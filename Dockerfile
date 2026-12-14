@@ -1,16 +1,18 @@
 # syntax=docker/dockerfile:1
 
 ARG NODE_VERSION=24
+# Mirror của Docker Official Image trên AWS Public ECR (tránh rate limit của Docker Hub). Đổi thành `node` để dùng Docker Hub.
+ARG NODE_IMAGE=public.ecr.aws/docker/library/node
 
 # ---- deps: cài toàn bộ dependencies (cần devDependencies để build) ----
-FROM node:${NODE_VERSION}-alpine AS deps
+FROM ${NODE_IMAGE}:${NODE_VERSION}-alpine AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 
 # ---- builder: next build (output: standalone) ----
-FROM node:${NODE_VERSION}-alpine AS builder
+FROM ${NODE_IMAGE}:${NODE_VERSION}-alpine AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 # Host mà site được truy cập (vd: https://career-stg.example.vn). Dùng cho og:image / og:url khi chia sẻ link; để trống = mặc định trong lib/site.ts.
@@ -21,7 +23,7 @@ COPY . .
 RUN npm run build
 
 # ---- runner: image chạy production, chỉ chứa output standalone ----
-FROM node:${NODE_VERSION}-alpine AS runner
+FROM ${NODE_IMAGE}:${NODE_VERSION}-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production \
