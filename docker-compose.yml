@@ -1,10 +1,14 @@
 services:
   new-career:
-    image: rc.paas.ttgt.vn/ehiring/new-career:latest
+    image: rc.paas.ttgt.vn/other/cms-ehiring-portal:new-career
+    # Server STG chạy amd64: luôn build/chạy amd64, kể cả khi build trên máy Apple Silicon (arm64).
+    platform: linux/amd64
     # Dùng khi muốn build tại chỗ: docker compose build
     build:
       context: .
       dockerfile: Dockerfile
+      platforms:
+        - linux/amd64
     container_name: new-career
     restart: unless-stopped
     ports:
