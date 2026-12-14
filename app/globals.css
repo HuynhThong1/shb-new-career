@@ -188,6 +188,8 @@ button:hover > .nudge,.lift:hover .nudge{transform:translateX(4px)}
 .meta svg{width:16px;height:16px;fill:none;stroke:#2F2E79;stroke-width:1.8;stroke-linecap:round;flex:0 0 auto}
 .benefit{display:flex;gap:16px;align-items:center;padding:16px 12px;border-radius:14px;transition:background-color .25s,transform .25s}
 .benefit:hover{background:rgba(255,255,255,.08);transform:translateX(6px)}
+.benefit-ico{display:flex;flex-shrink:0;align-items:center;justify-content:center;background:rgba(245,130,32,.2);color:#FFB880;transition:background-color .25s,color .25s,box-shadow .25s,transform .25s}
+.benefit:hover .benefit-ico,.benefit[data-active="true"] .benefit-ico{background:#F58220;color:#fff;box-shadow:0 10px 22px -8px rgba(245,130,32,.7);transform:scale(1.06)}
 .floaty{animation:float 4s ease-in-out infinite}
 .info{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #E4E5EC;border-radius:14px;padding:12px 18px}
 .info svg{width:22px;height:22px;fill:none;stroke:#2F2E79;stroke-width:1.8;stroke-linecap:round}
@@ -581,3 +583,17 @@ button:hover > .nudge,.lift:hover .nudge{transform:translateX(4px)}
     display: none;
   }
 }
+
+/* --- collapsible filter groups (desktop sidebar) --- */
+.fg-list{margin-top:16px}
+.fg{border-top:1px solid #EEF0F5}
+.fg:first-child{border-top:0}
+.fg-head{width:100%;display:flex;align-items:center;gap:8px;height:46px;padding:0;text-align:left;color:#6B6E82;cursor:pointer}
+.fg-head:hover{color:#2F2E79}
+.fg-t{flex:1;font-size:13px;font-weight:700;letter-spacing:.5px}
+.fg-sel{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#2F2E79;color:#fff;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.fg-chev{flex:none;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.fg.open .fg-chev{transform:rotate(180deg)}
+.fg-body{padding:0 0 14px;animation:fgIn .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fgIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fg-body{animation:none}.fg-chev{transition:none}}

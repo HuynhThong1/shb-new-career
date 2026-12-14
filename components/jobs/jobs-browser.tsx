@@ -57,6 +57,12 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
   const [q, setQ] = useState(initialQ);
   const [selected, setSelected] = useState<Selected>(() => Object.fromEntries(initialFilters.map((f) => [f, true])));
   const [expanded, setExpanded] = useState<Partial<Record<FilterKey, boolean>>>({});
+  // Desktop sidebar accordion: "NỔI BẬT" is open first, plus any group that already has a selection from the URL.
+  const [fopen, setFopen] = useState<Partial<Record<FilterKey, boolean>>>(() => {
+    const open: Partial<Record<FilterKey, boolean>> = { tag: true };
+    for (const k of Object.keys(MD) as FilterKey[]) if (MD[k].some((label) => initialFilters.includes(label))) open[k] = true;
+    return open;
+  });
   const [loading, setLoading] = useState(true);
   const [more, setMore] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -180,25 +186,50 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
               Xoá tất cả
             </button>
           </div>
-          {groups.map((g) => (
-            <fieldset key={g.key} className="mt-6">
-              <legend className="text-[13px] font-bold tracking-[.5px] text-label">{g.title}</legend>
-              <div className="mt-2.5 flex flex-col gap-1">
-                {g.items.map((f) => (
-                  <label key={f.label} className="check">
-                    <input type="checkbox" checked={!!selected[f.label]} onChange={() => toggle(f.label)} />
-                    <span className="flex-1">{f.label}</span>
-                    <span className="fcount">{f.n}</span>
-                  </label>
-                ))}
-              </div>
-              {g.long && (
-                <button type="button" className="fmore" onClick={() => setExpanded((x) => ({ ...x, [g.key]: !x[g.key] }))}>
-                  {g.open ? "Thu gọn" : `Xem tất cả (${g.total})`}
-                </button>
-              )}
-            </fieldset>
-          ))}
+          <div className="fg-list">
+            {groups.map((g) => {
+              const isOpen = !!fopen[g.key];
+              const selN = MD[g.key].filter((label) => selected[label]).length;
+              return (
+                <div key={g.key} className={`fg ${isOpen ? "open" : ""}`}>
+                  <button
+                    type="button"
+                    className="fg-head"
+                    id={`fg-h-${g.key}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`fg-b-${g.key}`}
+                    onClick={() => setFopen((o) => ({ ...o, [g.key]: !o[g.key] }))}
+                  >
+                    <span className="fg-t">{g.title}</span>
+                    {selN > 0 && !isOpen && (
+                      <span className="fg-sel" aria-label={`${selN} lựa chọn đang áp dụng`}>
+                        {selN}
+                      </span>
+                    )}
+                    <Icon name="chevronDown" size={16} strokeWidth={2.2} className="fg-chev" />
+                  </button>
+                  {isOpen && (
+                    <div className="fg-body" id={`fg-b-${g.key}`} role="group" aria-labelledby={`fg-h-${g.key}`}>
+                      <div className="flex flex-col gap-1">
+                        {g.items.map((f) => (
+                          <label key={f.label} className="check">
+                            <input type="checkbox" checked={!!selected[f.label]} onChange={() => toggle(f.label)} />
+                            <span className="flex-1">{f.label}</span>
+                            <span className="fcount">{f.n}</span>
+                          </label>
+                        ))}
+                      </div>
+                      {g.long && (
+                        <button type="button" className="fmore" onClick={() => setExpanded((x) => ({ ...x, [g.key]: !x[g.key] }))}>
+                          {g.open ? "Thu gọn" : `Xem tất cả (${g.total})`}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </aside>
 
         <div>

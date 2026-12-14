@@ -33,6 +33,10 @@ const PATHS = {
   menu: "M4 7h16M4 12h16M4 17h16",
   filter: "M4 6h16M7 12h10M10 18h4",
   pool: "M4 7h16v12H4zM9 7V5h6v2M4 12h16",
+  trendUp: "M3 17l6-6 4 4 8-8M15 7h6v6",
+  graduation: "M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9v5.5",
+  wallet: "M4 6.5A2.5 2.5 0 0 1 6.5 4H18v3M4 6.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 1 4 6.5zM15.5 13.5h4",
+  heartPulse: "M12 20s-7.5-4.6-8.7-9.6A4.6 4.6 0 0 1 12 7.3a4.6 4.6 0 0 1 8.7 3.1C19.5 15.4 12 20 12 20zM7 12.2h3l1.6-2.7 2 4.2 1.4-1.5h2",
 } as const;
 
 export type IconName = keyof typeof PATHS;

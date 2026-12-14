@@ -1,6 +1,8 @@
 // Prototype content for the SHB Careers portal.
 // Jobs and articles are sample data – replace with the real CMS / ATS feed.
 
+import type { IconName } from "@/components/ui/icons";
+
 export const IMG = {
   logo: "/images/shb-logo.png",
   camie: "/images/camie-avatar.png",
@@ -279,11 +281,11 @@ export const REGIONS = [
   { name: "Miền Trung – Tây Nguyên", img: IMG.mt, count: 21 },
 ];
 
-export const BENEFITS = [
-  { t: "Lộ trình thăng tiến rõ ràng", d: "Khung năng lực minh bạch, đánh giá định kỳ và luân chuyển nội bộ." },
-  { t: "Đào tạo bài bản", d: "Chương trình hội nhập, đào tạo chuyên sâu và phát triển lãnh đạo." },
-  { t: "Thu nhập cạnh tranh", d: "Lương, thưởng gắn với hiệu quả công việc." },
-  { t: "Chăm sóc toàn diện", d: "Bảo hiểm sức khoẻ, hoạt động gắn kết và cân bằng cuộc sống." },
+export const BENEFITS: { icon: IconName; t: string; d: string }[] = [
+  { icon: "trendUp", t: "Lộ trình thăng tiến rõ ràng", d: "Khung năng lực minh bạch, đánh giá định kỳ và luân chuyển nội bộ." },
+  { icon: "graduation", t: "Đào tạo bài bản", d: "Chương trình hội nhập, đào tạo chuyên sâu và phát triển lãnh đạo." },
+  { icon: "wallet", t: "Thu nhập cạnh tranh", d: "Lương, thưởng gắn với hiệu quả công việc." },
+  { icon: "heartPulse", t: "Chăm sóc toàn diện", d: "Bảo hiểm sức khoẻ, hoạt động gắn kết và cân bằng cuộc sống." },
 ];
 
 export const STATS = [

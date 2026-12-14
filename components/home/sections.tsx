@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BenefitList } from "@/components/home/benefit-list";
 import { CvCta } from "@/components/home/cv-cta";
-import { GoArrows, Icon } from "@/components/ui/icons";
+import { GoArrows, Icon, type IconName } from "@/components/ui/icons";
 import { Odometer } from "@/components/ui/odometer";
 import { MobileHeading, SectionHeading } from "@/components/ui/section-heading";
 import { ARTICLES, BENEFITS, IMG, REGIONS, STATS } from "@/lib/data";
@@ -55,10 +56,10 @@ export function Regions() {
 
 /* ---------------- Why SHB ---------------- */
 
-function CheckTile({ small = false }: { small?: boolean }) {
+function BenefitIcon({ name, small = false }: { name: IconName; small?: boolean }) {
   return (
-    <span className={`flex shrink-0 items-center justify-center bg-orange/25 ${small ? "size-[34px] rounded-[10px]" : "size-11 rounded-xl bg-orange/20"}`}>
-      <Icon name="check" size={small ? 16 : 20} stroke="#FFB880" />
+    <span className={`benefit-ico ${small ? "size-[34px] rounded-[10px]" : "size-[46px] rounded-xl"}`}>
+      <Icon name={name} size={small ? 16 : 20} strokeWidth={1.9} />
     </span>
   );
 }
@@ -96,21 +97,10 @@ export function WhySHB() {
         <div>
           <SectionHeading
             dark
-            eyebrow="VÌ SAO CHỌN SHB"
             title="Nơi bạn được trao quyền để phát triển bền vững"
             sub="Lộ trình rõ ràng, đào tạo bài bản và chế độ đãi ngộ cạnh tranh – để mỗi người SHB tự tin bứt phá."
           />
-          <div className="mt-6">
-            {BENEFITS.map((b, i) => (
-              <div key={b.t} className="benefit rise" style={{ animationDelay: `${0.1 + i * 0.08}s` }}>
-                <CheckTile />
-                <div>
-                  <div className="text-[17px] font-semibold">{b.t}</div>
-                  <div className="mt-0.5 text-sm text-lavender">{b.d}</div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <BenefitList items={BENEFITS} />
         </div>
       </div>
       <div className="wrap relative mt-14 grid grid-cols-4 gap-6 max-md:hidden">
@@ -127,13 +117,13 @@ export function WhySHB() {
       {/* phone */}
       <div className="md:hidden">
         <div className="rise px-4">
-          <MobileHeading dark eyebrow="VÌ SAO CHỌN SHB" title="Nơi bạn được trao quyền để phát triển" />
+          <MobileHeading dark title="Nơi bạn được trao quyền để phát triển" />
           <Image className="rise mt-4 block h-[170px] w-full rounded-2xl object-cover" style={{ animationDelay: ".1s" }} src={IMG.culture} alt="Văn hoá SHB" width={358} height={170} />
         </div>
         <div className="track mt-3.5">
           {BENEFITS.map((b, i) => (
             <div key={b.t} className="rise w-60 rounded-2xl border border-white/15 bg-white/10 p-3.5" style={{ animationDelay: `${0.1 + i * 0.08}s` }}>
-              <CheckTile small />
+              <BenefitIcon name={b.icon} small />
               <div className="mt-2.5 font-semibold">{b.t}</div>
               <div className="mt-1 text-xs text-lavender">{b.d}</div>
             </div>
