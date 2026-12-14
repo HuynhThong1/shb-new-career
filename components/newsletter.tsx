@@ -88,7 +88,6 @@ export function NewsletterBanner() {
               <Icon name="envelope" size={24} strokeWidth={1.9} />
             </span>
             <div className="nlb-copy">
-              <span className="nlb-kick">BẢN TIN VIỆC LÀM</span>
               <h2 className="nlb-title">Đừng bỏ lỡ cơ hội tiếp theo</h2>
               <p className="nlb-sub max-md:hidden">Việc làm mới và phù hợp gửi tới hộp thư mỗi thứ Hai. Huỷ bất cứ lúc nào.</p>
             </div>

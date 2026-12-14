@@ -82,7 +82,7 @@ export function Process() {
       <div ref={ref}>
         {/* desktop: horizontal timeline */}
         <div className="max-md:hidden">
-          <SectionHeading center eyebrow="QUY TRÌNH TUYỂN DỤNG" title="4 bước để gia nhập SHB" sub="Minh bạch ở từng bước – bạn luôn biết hồ sơ của mình đang ở đâu." />
+          <SectionHeading center title="4 bước để gia nhập SHB" sub="Minh bạch ở từng bước – bạn luôn biết hồ sơ của mình đang ở đâu." />
           <div className="wrap relative mt-12 grid grid-cols-4 gap-6" onMouseLeave={() => (paused.current = false)}>
             <i aria-hidden="true" className="absolute top-[27px] right-[12.5%] left-[12.5%] h-0.5 bg-line" />
             <i
@@ -120,7 +120,7 @@ export function Process() {
         {/* phone: vertical timeline */}
         <div className="md:hidden">
           <div className="rise px-4">
-            <MobileHeading eyebrow="QUY TRÌNH TUYỂN DỤNG" title="4 bước để gia nhập SHB" />
+            <MobileHeading title="4 bước để gia nhập SHB" />
           </div>
           <div className="px-4 pt-4">
             {STEPS.map((s, i) => (

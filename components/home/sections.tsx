@@ -13,7 +13,7 @@ export function Regions() {
   return (
     <section id="regions" className="bg-white pt-12 pb-24 max-md:bg-transparent max-md:pt-1 max-md:pb-7">
       <div className="wrap max-md:hidden">
-        <SectionHeading eyebrow="VIỆC LÀM THEO KHU VỰC" title="Làm việc gần nơi bạn sống" />
+        <SectionHeading title="Làm việc gần nơi bạn sống" />
         <div className="reg-grid mt-8">
           {REGIONS.map((r, i) => (
             <Link key={r.name} href="/viec-lam" className="reg tilt rise" style={{ animationDelay: `${i * 0.08}s` }}>
@@ -38,7 +38,7 @@ export function Regions() {
 
       <div className="md:hidden">
         <div className="rise px-4">
-          <MobileHeading eyebrow="VIỆC LÀM THEO KHU VỰC" title="Làm việc gần nơi bạn sống" />
+          <MobileHeading title="Làm việc gần nơi bạn sống" />
         </div>
         <div className="track mt-3.5">
           {REGIONS.map((r, i) => (
@@ -142,7 +142,7 @@ export function NewsStories() {
     <section id="news" className="bg-surface py-24 max-md:pt-1 max-md:pb-7">
       <div className="wrap max-md:hidden">
         <div className="flex items-end justify-between">
-          <SectionHeading eyebrow="ĐỜI SỐNG SHB" title="Tin tức & hoạt động" sub="Cập nhật hoạt động đào tạo, gắn kết và cộng đồng của người SHB." />
+          <SectionHeading title="Tin tức & hoạt động" sub="Cập nhật hoạt động đào tạo, gắn kết và cộng đồng của người SHB." />
           <Link href="/tin-tuc" className="tap btn-outline">
             Xem tất cả tin tức
             <Icon name="arrowRight" size={16} className="nudge" />
@@ -172,7 +172,7 @@ export function NewsStories() {
 
       <div className="md:hidden">
         <div className="rise flex items-end justify-between px-4">
-          <MobileHeading eyebrow="ĐỜI SỐNG SHB" title="Tin tức & câu chuyện" />
+          <MobileHeading title="Tin tức & câu chuyện" />
           <Link href="/tin-tuc" className="tap flex items-center gap-1 text-[13px] font-bold text-orange-ink">
             Xem tất cả
             <Icon name="chevronRight" size={14} />

@@ -16,10 +16,10 @@ export function FeaturedJobs() {
       <div className="wrap max-md:!w-full">
         <div className="flex items-end justify-between max-md:px-4">
           <div className="max-md:hidden">
-            <SectionHeading eyebrow="CƠ HỘI NGHỀ NGHIỆP" title="Việc làm nổi bật" sub="Các vị trí đang tuyển gấp, cập nhật mỗi ngày." />
+            <SectionHeading title="Việc làm nổi bật" sub="Các vị trí đang tuyển gấp, cập nhật mỗi ngày." />
           </div>
           <div className="rise md:hidden">
-            <MobileHeading eyebrow="CƠ HỘI NGHỀ NGHIỆP" title="Việc làm nổi bật" />
+            <MobileHeading title="Việc làm nổi bật" />
           </div>
           <Link href="/viec-lam" className="tap btn-outline max-md:!hidden">
             Xem tất cả việc làm
