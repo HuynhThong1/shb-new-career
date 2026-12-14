@@ -1,0 +1,25 @@
+services:
+  new-career:
+    image: rc.paas.ttgt.vn/ehiring/new-career:latest
+    # Dùng khi muốn build tại chỗ: docker compose build
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: new-career
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

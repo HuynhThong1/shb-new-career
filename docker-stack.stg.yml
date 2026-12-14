@@ -1,0 +1,66 @@
+# Stack file cho Docker Swarm (môi trường STG), đứng sau Traefik.
+#
+# Deploy:
+#   docker login rc.paas.ttgt.vn
+#   docker stack deploy -c docker-stack.stg.yml --with-registry-auth <tên-stack>
+#
+# Biến đọc từ shell/.env lúc deploy:
+#   IMAGE_TAG         tag image (mặc định: latest)
+#   NEW_CAREER_HOST   rule host cho Traefik, viết cả dấu backtick như PORTAL_HOST,
+#                     ví dụ: `career-stg.example.vn`
+
+services:
+  new-career:
+    image: 'rc.paas.ttgt.vn/ehiring/new-career:${IMAGE_TAG:-latest}'
+    networks:
+      - gateway
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.app == true
+      # Bật task mới trước, healthy rồi mới tắt task cũ => không downtime
+      update_config:
+        parallelism: 1
+        order: start-first
+        delay: 10s
+        failure_action: rollback
+        monitor: 30s
+      rollback_config:
+        parallelism: 1
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+        max_attempts: 5
+        delay: 5s
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
+        reservations:
+          cpus: "0.25"
+          memory: 128M
+      labels:
+        - 'traefik.enable=true'
+        - 'traefik.http.routers.ehiring-tanlong-stg-new-career.rule=Host(${NEW_CAREER_HOST})'
+        - 'traefik.http.routers.ehiring-tanlong-stg-new-career.entrypoints=web-secured'
+        - 'traefik.http.services.ehiring-tanlong-stg-new-career.loadbalancer.server.port=3000'
+
+networks:
+  gateway:
+    external: true
