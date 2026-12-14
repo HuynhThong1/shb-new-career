@@ -9,6 +9,9 @@ services:
       dockerfile: Dockerfile
       platforms:
         - linux/amd64
+      args:
+        # Host công khai của site (og:image / og:url khi chia sẻ link). Để trống = mặc định trong lib/site.ts.
+        SITE_URL: ${SITE_URL:-}
     container_name: new-career
     restart: unless-stopped
     ports:

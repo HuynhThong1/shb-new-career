@@ -34,3 +34,9 @@ The **Camie** assistant (launcher, chat panel, CV upload, talent-pool card) is m
 - Camie's answers are scripted. Connect them to the real assistant API.
 - The text search term is kept but does not filter results yet. Filters do.
 - Nunito is self-hosted through `@fontsource-variable/nunito` (Latin + Vietnamese).
+
+## Favicon and link previews
+
+- Icons come from the SHB "S" mark and live with the other assets: `public/images/favicon.ico` (16/32/48, also served at `/favicon.ico` through a rewrite in `next.config.ts`), `public/images/icon.png` (96), `public/images/apple-icon.png` (180). They are declared in `metadata.icons` in `app/layout.tsx`.
+- The share card (Zalo, Facebook, Messenger, LinkedIn, X…) is `public/images/og-share.jpg` (1200×630). `lib/site.ts` `socialMeta()` builds the Open Graph / Twitter tags. Job pages use the job title and details, article pages use the article image.
+- `og:image` and `og:url` must be absolute. Set **`SITE_URL`** at build time (`SITE_URL=https://… npm run build`, or the `SITE_URL` build arg for Docker) to the host the site is served from. If unset it falls back to `https://shbjobs.shb.com.vn`.

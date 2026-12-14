@@ -13,6 +13,9 @@ RUN --mount=type=cache,target=/root/.npm npm ci
 FROM node:${NODE_VERSION}-alpine AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
+# Host mà site được truy cập (vd: https://career-stg.example.vn). Dùng cho og:image / og:url khi chia sẻ link; để trống = mặc định trong lib/site.ts.
+ARG SITE_URL
+ENV SITE_URL=${SITE_URL}
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
