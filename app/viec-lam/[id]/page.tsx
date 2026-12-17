@@ -7,6 +7,7 @@ import { ApplyButton, AskCamieCard, JobAccordion, JobApplyProvider, ShareButton 
 import { Icon, type IconName } from "@/components/ui/icons";
 import { JobTags } from "@/components/ui/job-tags";
 import { getJob, IMG, JOB_SECTIONS, JOBS } from "@/lib/data";
+import { SITE_NAME, socialMeta } from "@/lib/site";
 
 // The whole page is built from the URL param and every param is prerendered,
 // so let navigations wait for that page instead of a generic shared shell.
@@ -17,8 +18,11 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/viec-lam/[id]">): Promise<Metadata> {
-  const job = getJob((await params).id);
-  return { title: job ? job.title : "Việc làm" };
+  const id = (await params).id;
+  const job = getJob(id);
+  if (!job) return { title: "Việc làm" };
+  const description = `Ứng tuyển ${job.title} tại SHB – ${job.loc} · ${job.level} · ${job.type}. Hạn nộp hồ sơ: ${job.deadline}.`;
+  return { title: job.title, description, ...socialMeta({ title: `${job.title} – ${SITE_NAME}`, description, path: `/viec-lam/${id}` }) };
 }
 
 const GALLERY = [IMG.rm, IMG.culture, IMG.training];

@@ -3,13 +3,28 @@ import { CamieWidget } from "@/components/camie/camie-widget";
 import { Header } from "@/components/layout/header";
 import { AppProvider } from "@/components/providers/app-provider";
 import { InteractionEffects } from "@/components/providers/interaction-effects";
+import { SITE_NAME, SITE_URL, socialMeta } from "@/lib/site";
 // Inter (body) is self-hosted with Vietnamese subsets; SHB Sans (titles) is declared in globals.css from /public/fonts.
 import "@fontsource-variable/inter/wght.css";
 import "./globals.css";
 
+const TITLE = "SHB Tuyển dụng – Nơi khởi nguồn khát vọng dẫn đầu";
+const DESCRIPTION = "Cơ hội nghề nghiệp tại Ngân hàng TMCP Sài Gòn – Hà Nội (SHB): việc làm mới, quy trình tuyển dụng minh bạch và môi trường phát triển bền vững.";
+
+// Icons live in public/images (favicon.ico is also served at /favicon.ico via a rewrite in next.config.ts). The share image is set in lib/site.ts.
 export const metadata: Metadata = {
-  title: { default: "SHB Tuyển dụng – Nơi khởi nguồn khát vọng dẫn đầu", template: "%s · SHB Tuyển dụng" },
-  description: "Cơ hội nghề nghiệp tại Ngân hàng TMCP Sài Gòn – Hà Nội (SHB): việc làm mới, quy trình tuyển dụng minh bạch và môi trường phát triển bền vững.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: `%s · ${SITE_NAME}` },
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  icons: {
+    icon: [
+      { url: "/images/favicon.ico", sizes: "any" },
+      { url: "/images/icon.png", type: "image/png", sizes: "96x96" },
+    ],
+    apple: { url: "/images/apple-icon.png", sizes: "180x180", type: "image/png" },
+  },
+  ...socialMeta({ title: TITLE, description: DESCRIPTION }),
 };
 
 export const viewport: Viewport = {
