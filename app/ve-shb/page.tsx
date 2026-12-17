@@ -3,9 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import { AboutStats, ScrollToValuesButton, ServicesButton, ValuesGrid } from "@/components/about/about-client";
-import { NewsAllButton } from "@/components/news/news-all-button";
 import { Icon } from "@/components/ui/icons";
-import { ARTICLES, AWARD_LOGOS, IMG, VALUES, VISION_MISSION } from "@/lib/data";
+import { AWARD_LOGOS, IMG, VALUES, VISION_MISSION } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Về SHB",
@@ -45,7 +44,6 @@ function Highlighted({ text }: { text: string }) {
 }
 
 export default function AboutPage() {
-  const stories = ARTICLES.slice(0, 3);
   return (
     <div className="ax">
       {/* ---------- Hero: parallax theo chuột (.mhero / .mp) ---------- */}
@@ -230,45 +228,17 @@ export default function AboutPage() {
             </div>
           </article>
         </div>
-      </section>
-
-      {/* ---------- Cập nhật mới ---------- */}
-      <section className="bg-surface py-24">
         <div className="wrap">
-          <div className="sec-head flex items-end justify-between">
-            <h2 className="h2 rise">Cập nhật mới</h2>
-            <NewsAllButton />
+          <div className="av-cta-in rise mt-16 max-md:mt-10">
+            <div>
+              <h2>Viết tiếp hành trình cùng SHB</h2>
+              <p>Hàng trăm vị trí đang chờ bạn trên khắp cả nước.</p>
+            </div>
+            <Link href="/viec-lam" className="tap btn-primary magnet">
+              Gia nhập SHB ngay
+              <Icon name="arrowRight" size={18} stroke="currentColor" />
+            </Link>
           </div>
-          <div className="av-news">
-            {stories.map((s, i) => (
-              <Link key={s.slug} href={`/tin-tuc/${s.slug}`} className="card tilt rise flex flex-col overflow-hidden" style={{ animationDelay: `${i * 0.08}s` }}>
-                <div className="zoom">
-                  <Image src={s.img} alt="" width={384} height={200} className="block h-[200px] w-full object-cover" />
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center gap-2">
-                    <span className="tag-unit">{s.k}</span>
-                    <span className="text-[13px] text-subtle">{s.d}</span>
-                  </div>
-                  <div className="nw-t mt-3 text-lg leading-[26px] font-semibold">{s.t}</div>
-                  <div className="nw-desc mt-2 text-sm leading-[22px] text-muted">{s.desc}</div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="av-cta">
-        <div className="wrap av-cta-in rise">
-          <div>
-            <h2>Viết tiếp hành trình cùng SHB</h2>
-            <p>Hàng trăm vị trí đang chờ bạn trên khắp cả nước.</p>
-          </div>
-          <Link href="/viec-lam" className="tap btn-primary magnet">
-            Gia nhập SHB ngay
-            <Icon name="arrowRight" size={18} stroke="currentColor" />
-          </Link>
         </div>
       </section>
     </div>
