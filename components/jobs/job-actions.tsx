@@ -58,7 +58,7 @@ export function ShareButton() {
   const { toast } = useApp();
   return (
     <button type="button" className="tap btn-outline flex-1 justify-center" onClick={() => toast("Đã sao chép liên kết")}>
-      <Icon name="share" size={18} stroke="#2F2E79" strokeWidth={1.8} />
+      <Icon name="share" size={18} stroke="#32327F" strokeWidth={1.8} />
       Chia sẻ
     </button>
   );
@@ -97,7 +97,7 @@ export function JobAccordion({ sections }: { sections: { t: string; body: string
             onClick={() => setOpen((o) => ({ ...o, [i]: !o[i] }))}
           >
             {a.t}
-            <Icon name="chevronDown" size={18} stroke="#2F2E79" className={`chev ${open[i] ? "open" : ""}`} />
+            <Icon name="chevronDown" size={18} stroke="#32327F" className={`chev ${open[i] ? "open" : ""}`} />
           </button>
           <div className={`acc-body ${open[i] ? "open" : ""}`}>
             <div>

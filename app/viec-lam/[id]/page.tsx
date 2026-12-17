@@ -7,7 +7,6 @@ import { ApplyButton, AskCamieCard, JobAccordion, JobApplyProvider, ShareButton 
 import { Icon, type IconName } from "@/components/ui/icons";
 import { JobTags } from "@/components/ui/job-tags";
 import { getJob, IMG, JOB_SECTIONS, JOBS } from "@/lib/data";
-import { SITE_NAME, socialMeta } from "@/lib/site";
 
 // The whole page is built from the URL param and every param is prerendered,
 // so let navigations wait for that page instead of a generic shared shell.
@@ -18,11 +17,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/viec-lam/[id]">): Promise<Metadata> {
-  const id = (await params).id;
-  const job = getJob(id);
-  if (!job) return { title: "Việc làm" };
-  const description = `Ứng tuyển ${job.title} tại SHB – ${job.loc} · ${job.level} · ${job.type}. Hạn nộp hồ sơ: ${job.deadline}.`;
-  return { title: job.title, description, ...socialMeta({ title: `${job.title} – ${SITE_NAME}`, description, path: `/viec-lam/${id}` }) };
+  const job = getJob((await params).id);
+  return { title: job ? job.title : "Việc làm" };
 }
 
 const GALLERY = [IMG.rm, IMG.culture, IMG.training];
@@ -42,7 +38,7 @@ export default async function JobPage({ params }: PageProps<"/viec-lam/[id]">) {
   return (
     <JobApplyProvider jobId={job.id}>
       {/* ---------- summary ---------- */}
-      <section className="bg-surface-alt pt-28 pb-10 max-md:pt-4 max-md:pb-[18px]">
+      <section className="bg-surface-alt pt-28 pb-10 max-md:pt-[80px] max-md:pb-[18px]">
         <div className="wrap max-md:!w-full">
           <div className="max-md:px-4">
             <nav aria-label="Breadcrumb" className="text-sm text-muted max-md:hidden">
@@ -94,7 +90,7 @@ export default async function JobPage({ params }: PageProps<"/viec-lam/[id]">) {
           <div className="card p-6">
             <div className="text-sm text-muted">Hạn nộp hồ sơ</div>
             <div className="mt-0.5 text-[22px] font-bold text-ink">{job.deadline}</div>
-            <ApplyButton className="tap btn-primary mt-5 h-[52px] w-full text-base shadow-[0_14px_28px_-14px_rgba(245,130,32,.9)]">Ứng tuyển ngay</ApplyButton>
+            <ApplyButton className="tap btn-primary mt-5 h-[52px] w-full text-base shadow-[0_14px_28px_-14px_rgba(243,112,33,.9)]">Ứng tuyển ngay</ApplyButton>
             <div className="mt-2.5 flex gap-2.5">
               <ShareButton />
             </div>
@@ -140,7 +136,7 @@ export default async function JobPage({ params }: PageProps<"/viec-lam/[id]">) {
 
       {/* phone sticky apply bar */}
       <div className="fixed inset-x-0 bottom-0 z-10 flex gap-2.5 border-t border-line bg-white px-4 pt-3 pb-4 md:hidden">
-        <ApplyButton className="tap flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full bg-orange text-base font-semibold text-white shadow-[0_10px_22px_-10px_rgba(245,130,32,.8)]">
+        <ApplyButton className="tap flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full bg-orange text-base font-semibold text-white shadow-[0_10px_22px_-10px_rgba(243,112,33,.8)]">
           Ứng tuyển ngay
           <Icon name="arrowRight" size={18} stroke="#fff" />
         </ApplyButton>

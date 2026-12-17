@@ -107,7 +107,7 @@ export function TalentPoolForm() {
               {f.label} <Req />
             </label>
             <div className={`inp ${show(f.key) ? "err" : ""}`}>
-              <Icon name={f.icon} size={18} stroke="#5B5E73" strokeWidth={1.8} />
+              <Icon name={f.icon} size={18} stroke="#686B78" strokeWidth={1.8} />
               <input
                 id={`pf-${f.key}`}
                 type={f.type}
@@ -127,13 +127,13 @@ export function TalentPoolForm() {
             Giới tính <Req />
           </label>
           <div className={`inp ${show("gender") ? "err" : ""}`}>
-            <Icon name="gender" size={18} stroke="#5B5E73" strokeWidth={1.8} />
+            <Icon name="gender" size={18} stroke="#686B78" strokeWidth={1.8} />
             <select id="pf-gender" value={v.gender} onChange={set("gender")}>
               <option value="">Chọn giới tính</option>
               <option value="Nữ">Nữ</option>
               <option value="Nam">Nam</option>
             </select>
-            <Icon name="chevronDown" size={18} stroke="#141625" />
+            <Icon name="chevronDown" size={18} stroke="#11131B" />
           </div>
           {show("gender") && <div className="ferr">{MSG.gender}</div>}
         </div>
@@ -142,7 +142,7 @@ export function TalentPoolForm() {
             Địa chỉ <Req />
           </label>
           <div className={`inp ${show("addr") ? "err" : ""}`}>
-            <Icon name="pin" size={18} stroke="#5B5E73" strokeWidth={1.8} />
+            <Icon name="pin" size={18} stroke="#686B78" strokeWidth={1.8} />
             <input id="pf-addr" value={v.addr} onChange={set("addr")} placeholder="Nhập địa chỉ" autoComplete="street-address" />
           </div>
           {show("addr") && <div className="ferr">{MSG.addr}</div>}
@@ -169,7 +169,7 @@ export function TalentPoolForm() {
               }}
             >
               <span className="pf-drop-ic">
-                <Icon name="upload" size={22} stroke="#F58220" />
+                <Icon name="upload" size={22} stroke="#F37021" />
               </span>
               <span>
                 <b>Tải CV lên</b>
@@ -187,7 +187,7 @@ export function TalentPoolForm() {
                 </div>
               </div>
               <button type="button" className="tap pf-x" aria-label="Xoá tệp CV" onClick={() => setCv(0)}>
-                <Icon name="close" size={16} stroke="#5B5E73" />
+                <Icon name="close" size={16} stroke="#686B78" />
               </button>
             </div>
           )}

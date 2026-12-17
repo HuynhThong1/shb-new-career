@@ -18,9 +18,5 @@ export function SectionHeading({ title, sub, dark = false, center = false }: { t
 
 /** Compact phone heading: 22px title. */
 export function MobileHeading({ title, dark = false }: { title: ReactNode; dark?: boolean }) {
-  return (
-    <div>
-      <h2 className={`text-[22px] font-bold leading-[1.3] ${dark ? "text-white" : "text-navy"}`}>{title}</h2>
-    </div>
-  );
+  return <h2 className={`text-[22px] font-bold leading-[1.3] ${dark ? "text-white" : "text-navy"}`}>{title}</h2>;
 }

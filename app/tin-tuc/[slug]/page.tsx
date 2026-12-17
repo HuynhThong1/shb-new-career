@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { NewsletterBanner } from "@/components/newsletter";
 import { ArticleCard } from "@/components/news/article-card";
+import { NewsAllButton } from "@/components/news/news-all-button";
 import { ShareButtons } from "@/components/news/share-buttons";
 import { Icon } from "@/components/ui/icons";
 import { ARTICLES, articleExcerpt, articleParas, readTime } from "@/lib/data";
-import { SITE_NAME, socialMeta } from "@/lib/site";
 
 // The whole page is built from the URL param and every param is prerendered,
 // so let navigations wait for that page instead of a generic shared shell.
@@ -20,9 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/tin-tuc/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const a = ARTICLES.find((x) => x.slug === slug);
-  if (!a) return {};
-  const description = articleExcerpt(a);
-  return { title: a.t, description, ...socialMeta({ title: `${a.t} – ${SITE_NAME}`, description, path: `/tin-tuc/${slug}`, image: a.img, type: "article" }) };
+  return a ? { title: a.t, description: articleExcerpt(a) } : {};
 }
 
 export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]">) {
@@ -40,10 +37,10 @@ export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]
   return (
     <>
       <article className="bg-white">
-        <section className="pt-28 max-md:pt-0">
+        <section className="pt-28 max-md:pt-16">
           <div className="wrap art-wrap max-md:hidden">
             <nav aria-label="Breadcrumb" className="text-sm text-muted">
-              <Link href="/">Trang chủ</Link> / <Link href="/tin-tuc">Tin tức</Link> / <span className="text-ink">{a.k}</span>
+              <Link href="/">Trang chủ</Link> / <Link href="/#news">Tin tức</Link> / <span className="text-ink">{a.k}</span>
             </nav>
           </div>
           <Image className="block h-[230px] w-full object-cover md:hidden" src={a.img} alt="" width={390} height={230} priority />
@@ -75,6 +72,13 @@ export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]
                   {p}
                 </p>
               ))}
+              {/* Trang đọc trong portal chỉ có tóm tắt; bài đầy đủ nằm trên shb.com.vn */}
+              <div className="art-src">
+                <a href={a.url} target="_blank" rel="noopener noreferrer" className="tap btn-outline">
+                  Đọc bài gốc trên SHB.com.vn
+                  <Icon name="arrowUpRight" size={16} />
+                </a>
+              </div>
               <div className="art-nav max-md:!mt-4 max-md:!border-0 max-md:!pt-0">
                 <Link href={`/tin-tuc/${before.slug}`} className="tap">
                   <small>← Bài trước</small>
@@ -94,14 +98,9 @@ export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]
         <div className="wrap max-md:!w-full">
           <div className="flex items-end justify-between gap-6 max-md:px-4">
             <h2 className="h2 rise !m-0 max-md:!text-[19px] max-md:!leading-tight">Bài viết liên quan</h2>
-            <Link href="/tin-tuc" className="tap btn-outline max-md:!hidden">
-              Xem tất cả tin tức
-              <Icon name="arrowRight" size={16} className="nudge" />
-            </Link>
-            <Link href="/tin-tuc" className="tap flex items-center gap-1 text-[13px] font-bold text-orange-ink md:hidden">
-              Xem tất cả
-              <Icon name="chevronRight" size={14} />
-            </Link>
+            <div className="max-md:hidden">
+              <NewsAllButton />
+            </div>
           </div>
           <div className="news-grid mt-8 max-md:hidden">
             {related.map((r, i) => (
@@ -115,9 +114,6 @@ export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]
           </div>
         </div>
       </section>
-      <div className="bg-surface pt-5 md:pt-0">
-        <NewsletterBanner />
-      </div>
     </>
   );
 }

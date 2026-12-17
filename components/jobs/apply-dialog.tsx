@@ -16,7 +16,7 @@ function Field({ id, label, icon, error, errorText, help, children }: { id: stri
         {label}
       </label>
       <div className={`inp ${error ? "err" : ""}`}>
-        <Icon name={icon} size={18} stroke="#5B5E73" strokeWidth={1.8} />
+        <Icon name={icon} size={18} stroke="#686B78" strokeWidth={1.8} />
         {children}
       </div>
       {error ? <div className="ferr">{errorText}</div> : help && <div className="fhelp">{help}</div>}
@@ -28,7 +28,7 @@ function CvFile({ action, onAction }: { action: string; onAction: () => void }) 
   return (
     <div className="cvcard rise-now">
       <span className="ficon">
-        <Icon name="file" size={20} stroke="#141625" strokeWidth={1.8} />
+        <Icon name="file" size={20} stroke="#11131B" strokeWidth={1.8} />
       </span>
       <div className="min-w-0 flex-1">
         <div className="text-[15px] font-semibold">NguyenVanA_CV.pdf</div>
@@ -146,7 +146,7 @@ export function ApplyDialog({ job, cvPreloaded = false, onClose }: { job: Job; c
             </div>
           </div>
           <button type="button" className="tap ap-x" aria-label="Đóng" onClick={close}>
-            <Icon name="close" size={18} stroke="#141625" />
+            <Icon name="close" size={18} stroke="#11131B" />
           </button>
         </div>
 
@@ -182,7 +182,7 @@ export function ApplyDialog({ job, cvPreloaded = false, onClose }: { job: Job; c
                 {cv === 0 && (
                   <>
                     <button type="button" className={`tap cv-drop ${show("cv") ? "err" : ""}`} onClick={upload}>
-                      <Icon name="upload" size={26} stroke="#F58220" strokeWidth={1.8} />
+                      <Icon name="upload" size={26} stroke="#F37021" strokeWidth={1.8} />
                       <span className="font-semibold text-orange-ink">
                         <span className="max-md:hidden">Kéo thả hoặc bấm để tải CV lên</span>
                         <span className="md:hidden">Tải CV lên</span>
@@ -195,7 +195,7 @@ export function ApplyDialog({ job, cvPreloaded = false, onClose }: { job: Job; c
                 {cv === 1 && (
                   <div className="cvcard">
                     <span className="ficon">
-                      <Icon name="file" size={20} stroke="#141625" strokeWidth={1.8} />
+                      <Icon name="file" size={20} stroke="#11131B" strokeWidth={1.8} />
                     </span>
                     <div className="flex-1">
                       <div className="flex justify-between text-sm">
@@ -238,7 +238,7 @@ export function ApplyDialog({ job, cvPreloaded = false, onClose }: { job: Job; c
                   {review.map(([l, v, icon]) => (
                     <div key={l} className="rv-item">
                       <span className="ficon !size-10">
-                        <Icon name={icon} size={18} stroke="#141625" strokeWidth={1.8} />
+                        <Icon name={icon} size={18} stroke="#11131B" strokeWidth={1.8} />
                       </span>
                       <div className="min-w-0">
                         <div className="l">{l}</div>

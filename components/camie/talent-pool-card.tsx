@@ -76,7 +76,7 @@ export function TalentPoolCard() {
     <div className="tp msg">
       <div className="tp-h">
         <span className="tp-ic">
-          <Icon name="pool" size={16} stroke="#F58220" />
+          <Icon name="pool" size={16} stroke="#F37021" />
         </span>
         <div>
           <b>Lưu vào kho ứng viên SHB</b>
