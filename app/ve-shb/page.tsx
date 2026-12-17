@@ -228,18 +228,17 @@ export default function AboutPage() {
             </div>
           </article>
         </div>
-      </section>
-
-      <section className="av-cta">
-        <div className="wrap av-cta-in rise">
-          <div>
-            <h2>Viết tiếp hành trình cùng SHB</h2>
-            <p>Hàng trăm vị trí đang chờ bạn trên khắp cả nước.</p>
+        <div className="wrap">
+          <div className="av-cta-in rise mt-16 max-md:mt-10">
+            <div>
+              <h2>Viết tiếp hành trình cùng SHB</h2>
+              <p>Hàng trăm vị trí đang chờ bạn trên khắp cả nước.</p>
+            </div>
+            <Link href="/viec-lam" className="tap btn-primary magnet">
+              Gia nhập SHB ngay
+              <Icon name="arrowRight" size={18} stroke="currentColor" />
+            </Link>
           </div>
-          <Link href="/viec-lam" className="tap btn-primary magnet">
-            Gia nhập SHB ngay
-            <Icon name="arrowRight" size={18} stroke="currentColor" />
-          </Link>
         </div>
       </section>
     </div>

@@ -585,7 +585,6 @@ button:hover > .nudge,.lift:hover .nudge{transform:translateX(4px)}
 .av-feat-ic{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:#F37021;margin-bottom:6px}
 .av-feat h3{margin:14px 0 0;font-size:28px;line-height:1.25;font-weight:800;max-width:460px}.av-feat p{margin:8px 0 0;font-size:15px;color:#D7D8EE}
 .av-news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
-.av-cta{background:#F8F8FB;padding:0 0 96px}
 .av-cta-in{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:48px 56px;border-radius:28px;background:linear-gradient(120deg,#32327F,#484AA9);color:#fff;position:relative;overflow:hidden}
 .av-cta-in::after{content:"";position:absolute;right:-80px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#F37021,rgba(243,112,33,0) 70%);opacity:.7}
 .av-cta-in h2{margin:0;font-size:32px;line-height:1.2;font-weight:800}.av-cta-in p{margin:8px 0 0;color:#C9CAE6;font-size:16px}
