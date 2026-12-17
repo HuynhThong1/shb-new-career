@@ -57,12 +57,8 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
   const [q, setQ] = useState(initialQ);
   const [selected, setSelected] = useState<Selected>(() => Object.fromEntries(initialFilters.map((f) => [f, true])));
   const [expanded, setExpanded] = useState<Partial<Record<FilterKey, boolean>>>({});
-  // Desktop sidebar accordion: "NỔI BẬT" is open first, plus any group that already has a selection from the URL.
-  const [fopen, setFopen] = useState<Partial<Record<FilterKey, boolean>>>(() => {
-    const open: Partial<Record<FilterKey, boolean>> = { tag: true };
-    for (const k of Object.keys(MD) as FilterKey[]) if (MD[k].some((label) => initialFilters.includes(label))) open[k] = true;
-    return open;
-  });
+  // Desktop sidebar accordion: only "NỔI BẬT" is open at first.
+  const [fopen, setFopen] = useState<Partial<Record<FilterKey, boolean>>>({ tag: true });
   const [loading, setLoading] = useState(true);
   const [more, setMore] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -104,10 +100,15 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
   return (
     <>
       {/* ---------- desktop hero ---------- */}
-      <section className="bg-[linear-gradient(160deg,#1E1D5C,#2F2E79_60%,#423F96)] pt-28 pb-10 text-white max-md:hidden">
-        <div className="wrap">
-          <nav aria-label="Breadcrumb" className="text-sm text-lavender">
-            <Link href="/">Trang chủ</Link> / <span className="text-white">Việc làm</span>
+      <section className="hero-warm pg-hero relative pt-28 pb-10 text-navy max-md:hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <i className="vc vc2" />
+          <i className="vc vc3" />
+          <i className="vc-sq" />
+        </div>
+        <div className="wrap relative">
+          <nav aria-label="Breadcrumb" className="text-sm text-muted">
+            <Link href="/">Trang chủ</Link> / <span className="font-semibold text-navy">Việc làm</span>
           </nav>
           <h1 className="mt-3 text-[40px] leading-[52px] font-bold">Việc làm tại SHB</h1>
           <form
@@ -115,9 +116,9 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
               e.preventDefault();
               reload();
             }}
-            className="mt-6 flex h-16 items-center gap-3.5 rounded-2xl bg-white pr-2 pl-6 text-ink"
+            className="mt-6 flex h-16 items-center gap-3.5 rounded-2xl bg-white pr-2 pl-6 text-ink shadow-[0_28px_56px_-30px_rgba(209,88,0,.45),0_0_0_1px_rgba(243,112,33,.12)]"
           >
-            <Icon name="search" size={20} stroke="#5B5E73" />
+            <Icon name="search" size={20} stroke="#686B78" />
             <label htmlFor="jq" className="sr">
               Tìm việc
             </label>
@@ -131,22 +132,26 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
 
       {/* ---------- phone search + quick filters ---------- */}
       <div className="md:hidden">
-        <div className="bg-navy px-4 pt-3.5 pb-[18px]">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              reload();
-            }}
-            className="flex items-center gap-2 rounded-[14px] bg-white p-1.5 pl-3.5"
-          >
-            <label htmlFor="jq2" className="sr">
-              Tìm việc
-            </label>
-            <input id="jq2" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Vị trí, kỹ năng…" className="min-w-0 flex-1 border-0 text-[15px] outline-none" />
-            <button type="submit" className="tap rounded-[10px] bg-orange px-3.5 py-[9px] text-sm font-semibold text-white">
-              Tìm
-            </button>
-          </form>
+        {/* header cố định cao 64px trên mobile → chừa khoảng trên */}
+        <div className="hero-warm pt-[80px] pb-[18px]">
+          <div className="px-4">
+            <h1 className="mb-3 text-[22px] leading-[30px] font-bold text-navy">Việc làm tại SHB</h1>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                reload();
+              }}
+              className="flex items-center gap-2 rounded-[14px] bg-white p-1.5 pl-3.5 shadow-[0_18px_36px_-24px_rgba(209,88,0,.5)]"
+            >
+              <label htmlFor="jq2" className="sr">
+                Tìm việc
+              </label>
+              <input id="jq2" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Vị trí, kỹ năng…" className="min-w-0 flex-1 border-0 text-[15px] outline-none" />
+              <button type="submit" className="tap rounded-[10px] bg-orange px-3.5 py-[9px] text-sm font-semibold text-white">
+                Tìm
+              </button>
+            </form>
+          </div>
         </div>
         <div className="track pt-3.5 !gap-2">
           <button
@@ -192,24 +197,13 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
               const selN = MD[g.key].filter((label) => selected[label]).length;
               return (
                 <div key={g.key} className={`fg ${isOpen ? "open" : ""}`}>
-                  <button
-                    type="button"
-                    className="fg-head"
-                    id={`fg-h-${g.key}`}
-                    aria-expanded={isOpen}
-                    aria-controls={`fg-b-${g.key}`}
-                    onClick={() => setFopen((o) => ({ ...o, [g.key]: !o[g.key] }))}
-                  >
+                  <button type="button" className="fg-head" aria-expanded={isOpen} onClick={() => setFopen((o) => ({ ...o, [g.key]: !o[g.key] }))}>
                     <span className="fg-t">{g.title}</span>
-                    {selN > 0 && !isOpen && (
-                      <span className="fg-sel" aria-label={`${selN} lựa chọn đang áp dụng`}>
-                        {selN}
-                      </span>
-                    )}
+                    {selN > 0 && !isOpen && <span className="fg-sel">{selN}</span>}
                     <Icon name="chevronDown" size={16} strokeWidth={2.2} className="fg-chev" />
                   </button>
                   {isOpen && (
-                    <div className="fg-body" id={`fg-b-${g.key}`} role="group" aria-labelledby={`fg-h-${g.key}`}>
+                    <div className="fg-body">
                       <div className="flex flex-col gap-1">
                         {g.items.map((f) => (
                           <label key={f.label} className="check">
@@ -321,7 +315,7 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
               <div className="flex items-center justify-between px-4 pt-3.5 pb-2">
                 <div className="text-lg font-extrabold text-navy">Bộ lọc</div>
                 <button type="button" className="tap flex size-9 items-center justify-center rounded-full bg-line-soft" aria-label="Đóng" onClick={() => setSheet(false)}>
-                  <Icon name="close" size={16} stroke="#141625" />
+                  <Icon name="close" size={16} stroke="#11131B" />
                 </button>
               </div>
               <div className="fs-body">

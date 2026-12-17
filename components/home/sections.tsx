@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BenefitList } from "@/components/home/benefit-list";
 import { CvCta } from "@/components/home/cv-cta";
-import { GoArrows, Icon, type IconName } from "@/components/ui/icons";
+import { NewsAllButton } from "@/components/news/news-all-button";
+import { GoArrows, Icon } from "@/components/ui/icons";
 import { Odometer } from "@/components/ui/odometer";
 import { MobileHeading, SectionHeading } from "@/components/ui/section-heading";
 import { ARTICLES, BENEFITS, IMG, REGIONS, STATS } from "@/lib/data";
@@ -56,77 +56,59 @@ export function Regions() {
 
 /* ---------------- Why SHB ---------------- */
 
-function BenefitIcon({ name, small = false }: { name: IconName; small?: boolean }) {
+/** Benefit icon tile; the pulse in .bn-ic is staggered per card via --d. */
+function BenefitTile({ icon, index }: { icon: (typeof BENEFITS)[number]["icon"]; index: number }) {
   return (
-    <span className={`benefit-ico ${small ? "size-[34px] rounded-[10px]" : "size-[46px] rounded-xl"}`}>
-      <Icon name={name} size={small ? 16 : 20} strokeWidth={1.9} />
+    <span className="bn-ic flex size-12 items-center justify-center rounded-[14px]" style={{ "--d": `${index * 1.2}s` } as React.CSSProperties}>
+      <Icon name={icon} size={22} />
     </span>
   );
 }
 
+/**
+ * Cột trái dính (sticky) khi cuộn, cột phải là 4 card ảnh trái / chữ phải.
+ * Ảnh stock hiện chỉ ~320px nên không dùng ảnh tràn card (sẽ mờ) – TODO(SHB): ảnh độ phân giải cao.
+ */
 export function WhySHB() {
   return (
-    <section id="why" className="relative overflow-hidden bg-navy pt-24 pb-[72px] text-white max-md:pt-8 max-md:pb-7">
-      <i aria-hidden="true" className="absolute -right-[260px] -bottom-[260px] size-[520px] rounded-full border-[64px] border-orange/90 max-md:hidden" />
-
-      <div className="wrap relative grid grid-cols-[minmax(0,520fr)_minmax(0,616fr)] items-center gap-[clamp(32px,4.5vw,64px)] max-md:hidden">
-        <div className="rise relative aspect-[520/560] w-full max-w-[520px]">
-          <Image
-            className="px absolute top-0 left-0 h-[78.6%] w-[69.2%] rounded-[20px] object-cover"
-            data-px-anchor
-            style={{ "--k": 0.06 } as React.CSSProperties}
-            src={IMG.culture}
-            alt="Văn hoá SHB"
-            width={360}
-            height={440}
-          />
-          <Image
-            className="px absolute top-[46.4%] left-[46.2%] h-[53.6%] w-[53.8%] rounded-[20px] border-[6px] border-navy object-cover"
-            data-px-anchor
-            style={{ "--k": -0.07 } as React.CSSProperties}
-            src={IMG.training}
-            alt="Đào tạo tại SHB"
-            width={280}
-            height={300}
-          />
-          <div className="floaty absolute bottom-[4%] left-[4.6%] max-w-[62%] rounded-[14px] bg-orange px-4 py-3 shadow-[0_18px_40px_-16px_rgba(0,0,0,.5)]">
-            <div className="text-2xl font-bold">#37</div>
-            <div className="text-xs">Fortune Best Workplaces SEA 2025</div>
+    <section id="why" data-sec="why" className="why-sec">
+      <div className="wrap why-grid">
+        <div className="why-side">
+          <h2 className="h2 rise" style={{ animationDelay: ".08s" }}>
+            Nơi bạn được trao quyền để phát triển bền vững
+          </h2>
+          <p className="sub rise text-[17px] leading-7" style={{ animationDelay: ".14s" }}>
+            Lộ trình rõ ràng, đào tạo bài bản và chế độ đãi ngộ cạnh tranh – để mỗi người SHB tự tin bứt phá.
+          </p>
+          <div className="why-stats">
+            {STATS.map((st, i) => (
+              <div key={st.l} className="why-stat rise" style={{ animationDelay: `${i * 0.15}s` }}>
+                <div className="why-stat-n">
+                  <Odometer value={st.v} base={i * 0.15} />
+                </div>
+                <div className="why-stat-l">{st.l}</div>
+              </div>
+            ))}
+          </div>
+          <div className="why-award rise">
+            <b>#37</b>
+            <span>
+              Fortune Best Companies to Work For™<small>Đông Nam Á 2025</small>
+            </span>
           </div>
         </div>
-        <div>
-          <SectionHeading
-            dark
-            title="Nơi bạn được trao quyền để phát triển bền vững"
-            sub="Lộ trình rõ ràng, đào tạo bài bản và chế độ đãi ngộ cạnh tranh – để mỗi người SHB tự tin bứt phá."
-          />
-          <BenefitList items={BENEFITS} />
-        </div>
-      </div>
-      <div className="wrap relative mt-14 grid grid-cols-4 gap-6 max-md:hidden">
-        {STATS.map((s, i) => (
-          <div key={s.l} className="rise border-t border-white/20 pt-5" style={{ animationDelay: `${i * 0.15}s` }}>
-            <div className="flex text-[40px] leading-[48px] font-bold">
-              <Odometer value={s.v} base={i * 0.15} />
-            </div>
-            <div className="text-sm text-lavender">{s.l}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* phone */}
-      <div className="md:hidden">
-        <div className="rise px-4">
-          <MobileHeading dark title="Nơi bạn được trao quyền để phát triển" />
-          <Image className="rise mt-4 block h-[170px] w-full rounded-2xl object-cover" style={{ animationDelay: ".1s" }} src={IMG.culture} alt="Văn hoá SHB" width={358} height={170} />
-        </div>
-        <div className="track mt-3.5">
+        <div className="why-list">
           {BENEFITS.map((b, i) => (
-            <div key={b.t} className="rise w-60 rounded-2xl border border-white/15 bg-white/10 p-3.5" style={{ animationDelay: `${0.1 + i * 0.08}s` }}>
-              <BenefitIcon name={b.icon} small />
-              <div className="mt-2.5 font-semibold">{b.t}</div>
-              <div className="mt-1 text-xs text-lavender">{b.d}</div>
-            </div>
+            <article key={b.t} className="why-card rise" style={{ animationDelay: `${0.1 + i * 0.08}s` }}>
+              <div className="why-media">
+                <Image className="why-img" src={b.img} alt="" width={320} height={240} />
+              </div>
+              <div className="why-body">
+                <BenefitTile icon={b.icon} index={i} />
+                <h3>{b.t}</h3>
+                <p>{b.d}</p>
+              </div>
+            </article>
           ))}
         </div>
       </div>
@@ -134,33 +116,38 @@ export function WhySHB() {
   );
 }
 
-/* ---------------- News ---------------- */
+/* ---------------- News + banner ---------------- */
 
 export function NewsStories() {
-  const stories = ARTICLES.slice(0, 3);
   return (
-    <section id="news" className="bg-surface py-24 max-md:pt-1 max-md:pb-7">
-      <div className="wrap max-md:hidden">
-        <div className="flex items-end justify-between">
-          <SectionHeading title="Tin tức & hoạt động" sub="Cập nhật hoạt động đào tạo, gắn kết và cộng đồng của người SHB." />
-          <Link href="/tin-tuc" className="tap btn-outline">
-            Xem tất cả tin tức
-            <Icon name="arrowRight" size={16} className="nudge" />
-          </Link>
+    <section id="news" data-sec="news" className="bg-cream py-24">
+      <div className="wrap">
+        <div className="sec-head flex items-end justify-between">
+          <div>
+            <h2 className="h2 rise" style={{ animationDelay: ".08s" }}>
+              Tin tức &amp; hoạt động
+            </h2>
+            <p className="sub rise" style={{ animationDelay: ".14s" }}>
+              Cập nhật hoạt động đào tạo, gắn kết và cộng đồng của người SHB.
+            </p>
+          </div>
+          <NewsAllButton />
         </div>
-        <div className="mt-10 grid grid-cols-3 gap-6">
-          {stories.map((s, i) => (
-            <Link key={s.slug} href={`/tin-tuc/${s.slug}`} className="card tilt rise block overflow-hidden" style={{ animationDelay: `${i * 0.1}s` }}>
+        <div className="g3 mt-10 grid grid-cols-3 gap-6">
+          {ARTICLES.map((s, i) => (
+            <Link key={s.slug} href={`/tin-tuc/${s.slug}`} className="card tilt rise flex flex-col overflow-hidden" style={{ animationDelay: `${(i % 3) * 0.1}s` }}>
               <div className="zoom">
                 <Image src={s.img} alt="" width={384} height={220} className="block h-[220px] w-full object-cover" />
               </div>
-              <div className="p-5">
+              <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-center gap-2">
                   <span className="tag-unit">{s.k}</span>
                   <span className="text-[13px] text-subtle">{s.d}</span>
                 </div>
-                <div className="mt-3 text-lg leading-[26px] font-semibold">{s.t}</div>
-                <span className="mt-4 flex items-center gap-1.5 text-sm font-semibold text-orange-ink">
+                {/* tiêu đề clamp 3 dòng, mô tả clamp 2 dòng */}
+                <div className="nw-t mt-3 text-lg leading-[26px] font-semibold">{s.t}</div>
+                <div className="nw-desc mt-2 text-sm leading-[22px] text-muted">{s.desc}</div>
+                <span className="mt-auto flex items-center gap-1.5 pt-4 text-sm font-semibold text-orange-ink">
                   Đọc tiếp
                   <Icon name="arrowRight" size={14} className="nudge" />
                 </span>
@@ -169,54 +156,37 @@ export function NewsStories() {
           ))}
         </div>
       </div>
-
-      <div className="md:hidden">
-        <div className="rise flex items-end justify-between px-4">
-          <MobileHeading title="Tin tức & câu chuyện" />
-          <Link href="/tin-tuc" className="tap flex items-center gap-1 text-[13px] font-bold text-orange-ink">
-            Xem tất cả
-            <Icon name="chevronRight" size={14} />
-          </Link>
-        </div>
-        <div className="track mt-3.5">
-          {stories.map((s, i) => (
-            <Link key={s.slug} href={`/tin-tuc/${s.slug}`} className="lift rise w-[260px] overflow-hidden rounded-2xl border border-line bg-white" style={{ animationDelay: `${i * 0.1}s` }}>
-              <Image src={s.img} alt="" width={260} height={130} className="block h-[130px] w-full object-cover" />
-              <div className="p-3">
-                <div className="text-[11px] text-muted">
-                  {s.k} · {s.d}
-                </div>
-                <div className="mt-1 text-sm font-semibold">{s.t}</div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }
 
-/* ---------------- CV call-to-action banner ---------------- */
+/** Banner chiến dịch: 3 ảnh crossfade 15s (5s/ảnh), dừng ở ảnh 1 khi reduced-motion. */
+export function BannerCarousel() {
+  return (
+    <div className="hb-car" role="region" aria-roledescription="carousel" aria-label="Banner SHB">
+      {IMG.banners.map((b, i) => (
+        <Image key={b.src} className={`hb-s hb-s${i + 1}`} src={b.src} alt={b.alt} width={1800} height={685} sizes="(max-width: 1200px) 100vw, 1200px" priority={i === 0} />
+      ))}
+      <div className="hb-dots" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Banner + CV call-to-action ---------------- */
 
 export function CtaBanner() {
   return (
-    <section className="bg-surface pb-24 max-md:px-4 max-md:pb-7">
-      <div className="wrap rise cta-banner flex items-center justify-between gap-8 rounded-3xl px-12 py-9 max-md:!w-full max-md:flex-col max-md:items-stretch max-md:gap-0 max-md:px-5 max-md:py-6">
-        <div className="relative flex min-w-0 flex-col gap-3 max-md:gap-0">
-          <div className="text-2xl leading-[34px] font-semibold max-md:text-lg max-md:leading-[26px]">Chưa thấy việc hợp? Để SHB tìm giúp bạn.</div>
-          <div className="flex items-center gap-3 text-base leading-[26px] max-md:mt-3 max-md:gap-2.5 max-md:text-sm max-md:leading-5">
-            <span className="avstack">
-              {IMG.avatars.map((src, i) => (
-                <Image key={src} src={src} alt="" width={36} height={36} className="size-9 border-2 border-orange max-md:size-8" style={{ animationDelay: `${0.25 + i * 0.08}s` }} />
-              ))}
-            </span>
-            <span>
-              <b className="inline-flex font-semibold">
-                <Odometer value="1.200" />+
-              </b>{" "}
-              ứng viên đã nhận gợi ý việc làm tuần này
-            </span>
-          </div>
+    <section className="bg-cream pb-24">
+      <div className="wrap rise mb-5">
+        <BannerCarousel />
+      </div>
+      <div className="wrap rise cta-banner cta-row flex items-center justify-between gap-8 rounded-3xl px-12 py-9">
+        <div className="relative flex min-w-0 flex-col gap-3">
+          <div className="text-2xl leading-[34px] font-semibold">Chưa thấy việc hợp? Để SHB tìm giúp bạn.</div>
         </div>
         <CvCta />
       </div>

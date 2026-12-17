@@ -16,7 +16,7 @@ export function generateStaticParams() {
 
 const CONFETTI = Array.from({ length: 28 }, (_, i) => ({
   left: `${2 + i * 3.5}%`,
-  color: ["#F58220", "#2F2E79", "#1FA45B", "#FFB880"][i % 4],
+  color: ["#F37021", "#32327F", "#1FA45B", "#FFBFA0"][i % 4],
   delay: `${0.3 + (i % 6) * 0.12}s`,
 }));
 

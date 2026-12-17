@@ -7,7 +7,8 @@ import { useEffect } from "react";
  * - `.rise`   scroll reveal (adds `data-in` when the element enters the viewport)
  * - `.tilt`   3-D tilt + glare that follows the pointer
  * - `.magnet` buttons that lean toward the pointer
- * - `.spot`   radial light that follows the pointer (hero)
+ * - `.spot`   radial light that follows the pointer
+ * - `.mhero`  hero mouse parallax: sets --hx/--hy (-0.5…0.5) and --px/--py; `.mp` layers move by var(--d)
  * - ripple on pressed buttons
  * - `--sy`    scroll offset for `.px` parallax layers
  */
@@ -59,6 +60,14 @@ export function InteractionEffects() {
     /* ---------- pointer effects ---------- */
     let lastTilt: HTMLElement | null = null;
     let lastMagnet: HTMLElement | null = null;
+    let lastHero: HTMLElement | null = null;
+    const resetHero = () => {
+      if (lastHero) {
+        lastHero.style.setProperty("--hx", "0");
+        lastHero.style.setProperty("--hy", "0");
+      }
+      lastHero = null;
+    };
     const resetTilt = () => {
       if (lastTilt) {
         lastTilt.classList.remove("is-on");
@@ -97,6 +106,16 @@ export function InteractionEffects() {
         m.style.setProperty("--my", `${((e.clientY - b.top - b.height / 2) * 0.3).toFixed(1)}px`);
         lastMagnet = m;
       }
+      const mh = e.target.closest<HTMLElement>(".mhero");
+      if (lastHero && lastHero !== mh) resetHero();
+      if (mh) {
+        const hb = mh.getBoundingClientRect();
+        mh.style.setProperty("--hx", ((e.clientX - hb.left) / hb.width - 0.5).toFixed(3));
+        mh.style.setProperty("--hy", ((e.clientY - hb.top) / hb.height - 0.5).toFixed(3));
+        mh.style.setProperty("--px", `${e.clientX - hb.left}px`);
+        mh.style.setProperty("--py", `${e.clientY - hb.top}px`);
+        lastHero = mh;
+      }
       const sp = e.target.closest<HTMLElement>(".spot");
       if (sp) {
         const q = sp.getBoundingClientRect();
@@ -107,6 +126,7 @@ export function InteractionEffects() {
     const onLeave = () => {
       resetTilt();
       resetMagnet();
+      resetHero();
     };
     const onDown = (e: PointerEvent) => {
       if (!(e.target instanceof Element)) return;

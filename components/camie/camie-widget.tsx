@@ -85,7 +85,7 @@ function Message({ m }: { m: ChatMessage }) {
         {m.upload && (
           <button type="button" className="tap cv-up-chat msg" onClick={uploadCvChat}>
             <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-white">
-              <Icon name="upload" size={20} stroke="#F58220" strokeWidth={1.9} />
+              <Icon name="upload" size={20} stroke="#F37021" strokeWidth={1.9} />
             </span>
             <span>
               <span className="block text-sm font-semibold text-orange-ink">Tải CV lên</span>
@@ -153,7 +153,7 @@ export function CamieWidget() {
           {teaser && !teaserGone && (
             <div className={`teaser md:!right-6 md:!bottom-[100px] md:!w-[280px] ${isDetail ? "max-md:!bottom-[162px]" : "max-md:!bottom-[88px]"}`}>
               <button type="button" className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full bg-line-soft" aria-label="Ẩn gợi ý" onClick={dismissTeaser}>
-                <Icon name="close" size={11} stroke="#5B5E73" strokeWidth={2.6} />
+                <Icon name="close" size={11} stroke="#686B78" strokeWidth={2.6} />
               </button>
               <button type="button" className="text-left" onClick={() => ask("Cho mình hỏi về vị trí này", "job")}>
                 <div className="text-[15px] font-semibold max-md:text-sm">Hỏi Camie về vị trí này</div>
@@ -171,7 +171,7 @@ export function CamieWidget() {
       {camie.open && (
         <>
           <div className={`wpanel ${camie.closing ? "out" : ""}`} role="dialog" aria-label="Trợ lý Camie">
-            <div className="flex items-center gap-2.5 bg-[linear-gradient(135deg,#2F2E79,#3F3A97)] px-3.5 py-4 text-white">
+            <div className="flex items-center gap-2.5 bg-[linear-gradient(135deg,#32327F,#3F3A97)] px-3.5 py-4 text-white">
               {camie.view === "chat" && (
                 <button type="button" className="tap flex size-9 items-center justify-center" aria-label="Quay lại" onClick={() => setCamieView("home")}>
                   <Icon name="chevronLeft" size={20} />
@@ -209,7 +209,7 @@ export function CamieWidget() {
                     onClick={() => ask(t.label, t.kind)}
                   >
                     <span className="flex size-8 items-center justify-center rounded-[9px] bg-orange-soft">
-                      <Icon name={t.icon} size={16} stroke="#F58220" />
+                      <Icon name={t.icon} size={16} stroke="#F37021" />
                     </span>
                     <span className="flex-1 text-sm font-medium">{t.label}</span>
                     <Icon name="chevronRight" size={16} stroke="#8A8DA0" />
@@ -245,7 +245,7 @@ export function CamieWidget() {
             >
               <div className="flex items-center gap-2 rounded-full border border-line p-[5px_5px_5px_6px]">
                 <button type="button" className="tap chat-clip" aria-label="Đính kèm CV" onClick={uploadCvChat}>
-                  <Icon name="paperclip" size={20} stroke="#5B5E73" strokeWidth={1.9} />
+                  <Icon name="paperclip" size={20} stroke="#686B78" strokeWidth={1.9} />
                 </button>
                 <label htmlFor="camie-input" className="sr">
                   Câu hỏi cho Camie
@@ -258,7 +258,7 @@ export function CamieWidget() {
                   autoComplete="off"
                   className="min-w-0 flex-1 border-0 text-[15px] outline-none"
                 />
-                <button type="submit" className="tap flex size-10 items-center justify-center rounded-full transition-colors" aria-label="Gửi" style={{ background: input ? "#F58220" : "#C9CBD6" }}>
+                <button type="submit" className="tap flex size-10 items-center justify-center rounded-full transition-colors" aria-label="Gửi" style={{ background: input ? "#F37021" : "#C9CBD6" }}>
                   <Icon name="arrowRight" size={18} stroke="#fff" strokeWidth={2.2} />
                 </button>
               </div>
