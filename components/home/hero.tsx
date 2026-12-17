@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icons";
 import { Odometer } from "@/components/ui/odometer";
 import { IMG, JOBS, MD, POPULAR } from "@/lib/data";
@@ -11,36 +11,124 @@ import { AwardBadge } from "./award-badge";
 
 type Option = { value: string; label: string; n: number };
 
-/** Options sorted by number of open jobs, "all" first. */
+/** Options with at least one open job, sorted by count, "all" first. */
 function options(all: string[], key: "kv" | "unit", allLabel: string): Option[] {
   const count = (v: string) => JOBS.filter((j) => j[key] === v).length;
-  return [{ value: "", label: allLabel, n: JOBS.length }].concat(all.map((v) => ({ value: v, label: v, n: count(v) })).sort((a, b) => b.n - a.n));
+  const list = all
+    .map((v) => ({ value: v, label: v, n: count(v) }))
+    .filter((o) => o.n > 0)
+    .sort((a, b) => b.n - a.n);
+  return [{ value: "", label: allLabel, n: JOBS.length }, ...list];
 }
 const LOC_OPTIONS = options(MD.kv, "kv", "Tất cả khu vực");
 const UNIT_OPTIONS = options(MD.nganh, "unit", "Tất cả ngành nghề");
 
-function Dropdown({ icon, value, opts, open, onToggle, onPick }: { icon: "pin" | "brief"; value: string; opts: Option[]; open: boolean; onToggle: () => void; onPick: (v: string) => void }) {
+function Dropdown({
+  id,
+  icon,
+  label,
+  value,
+  opts,
+  open,
+  onToggle,
+  onClose,
+  onPick,
+}: {
+  id: string;
+  icon: "pin" | "brief";
+  label: string;
+  value: string;
+  opts: Option[];
+  open: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+  onPick: (v: string) => void;
+}) {
   const current = opts.find((o) => o.value === value) ?? opts[0];
+  const selIdx = Math.max(0, opts.indexOf(current));
+  const [active, setActive] = useState(selIdx);
+  const [wasOpen, setWasOpen] = useState(open);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const popRef = useRef<HTMLDivElement>(null);
+
+  // Each time the list opens, start from the selected option.
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setActive(selIdx);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    popRef.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [open, active]);
+
+  const pick = (i: number) => {
+    onPick(opts[i].value);
+    btnRef.current?.focus();
+  };
+
+  const onKey = (e: React.KeyboardEvent) => {
+    if (!open) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        onToggle();
+      }
+      return;
+    }
+    const last = opts.length - 1;
+    if (e.key === "Escape" || e.key === "Tab") {
+      if (e.key === "Escape") e.preventDefault();
+      onClose();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActive((a) => (a >= last ? 0 : a + 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((a) => (a <= 0 ? last : a - 1));
+    } else if (e.key === "Home" || e.key === "End") {
+      e.preventDefault();
+      setActive(e.key === "Home" ? 0 : last);
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      pick(active);
+    }
+  };
+
   return (
-    <div className="relative">
-      <button type="button" className={`tap selectbtn ${open ? "open" : ""}`} onClick={onToggle} aria-haspopup="listbox" aria-expanded={open}>
+    <div className="relative" onKeyDown={onKey}>
+      <button
+        ref={btnRef}
+        type="button"
+        role="combobox"
+        className={`tap selectbtn ${open ? "open" : ""}`}
+        onClick={onToggle}
+        aria-label={`${label}: ${current.label}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={open ? `${id}-list` : undefined}
+        aria-activedescendant={open ? `${id}-${active}` : undefined}
+      >
         <Icon name={icon} size={20} stroke="#11131B" strokeWidth={1.8} />
         <span className="flex-1 truncate">{current.label}</span>
         <Icon name="chevronDown" size={18} stroke="#11131B" className="dd-chev" />
       </button>
       {open && (
-        <div className="dd-pop" role="listbox">
+        <div ref={popRef} id={`${id}-list`} className="dd-pop" role="listbox" aria-label={label}>
           {opts.map((o, i) => (
             <button
               key={o.value || "all"}
+              id={`${id}-${i}`}
+              data-i={i}
               type="button"
               role="option"
+              tabIndex={-1}
               aria-selected={o.value === value}
-              className={`dd-opt ${o.value === value ? "on" : ""}`}
+              className={`dd-opt ${o.value === value ? "on" : ""} ${i === active ? "kb" : ""}`}
               style={{ animationDelay: `${Math.min(i, 8) * 0.03}s` }}
-              onClick={() => onPick(o.value)}
+              onMouseEnter={() => setActive(i)}
+              onClick={() => pick(i)}
             >
-              <span className="flex-1">{o.label}</span>
+              <span className="min-w-0 flex-1 truncate">{o.label}</span>
               <span className="dd-n">{o.n}</span>
               <Icon name="check" size={16} stroke="#F37021" strokeWidth={2.6} className="dd-check" />
             </button>
@@ -147,11 +235,14 @@ export function Hero() {
           <i className="hs-div h-8 w-px bg-line" />
           <div className="hs-sel">
             <Dropdown
+              id="dd-loc"
               icon="pin"
+              label="Khu vực"
               value={loc}
               opts={LOC_OPTIONS}
               open={dd === "loc"}
               onToggle={() => setDd(dd === "loc" ? "" : "loc")}
+              onClose={() => setDd("")}
               onPick={(v) => {
                 setLoc(v);
                 setDd("");
@@ -161,11 +252,14 @@ export function Hero() {
           <i className="hs-div h-8 w-px bg-line" />
           <div className="hs-sel">
             <Dropdown
+              id="dd-unit"
               icon="brief"
+              label="Ngành nghề"
               value={unit}
               opts={UNIT_OPTIONS}
               open={dd === "unit"}
               onToggle={() => setDd(dd === "unit" ? "" : "unit")}
+              onClose={() => setDd("")}
               onPick={(v) => {
                 setUnit(v);
                 setDd("");
