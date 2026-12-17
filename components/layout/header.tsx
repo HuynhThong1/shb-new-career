@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useApp } from "@/components/providers/app-provider";
 import { IMG, NAV } from "@/lib/data";
 
@@ -10,29 +10,21 @@ import { IMG, NAV } from "@/lib/data";
  * Global header (design: "Ấm áp SHB").
  * - Trang chủ: trong suốt ở đầu trang (hero nền sáng), chuyển nền trắng khi cuộn > 30px.
  * - Trang khác: luôn nền trắng.
- * - Ẩn khi cuộn xuống, hiện lại khi cuộn lên.
+ * - Luôn cố định ở đầu trang khi cuộn.
  * - ≤ 900px: nav ngang → nút hamburger + menu thả xuống (.mnav). Chọn mục thì menu đóng.
  * Logo SVG có width/height cố định để không nhảy layout khi tải.
  */
 export function Header() {
   const path = usePathname();
-  const { ask, toast, camie, overlayOpen } = useApp();
+  const { ask, toast } = useApp();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   // Menu nhớ đường dẫn lúc mở → tự đóng khi chuyển trang (kể cả nút Back).
   const [menuAt, setMenuAt] = useState<string | null>(null);
   const menu = menuAt === path;
   const setMenu = (open: boolean | ((m: boolean) => boolean)) => setMenuAt((typeof open === "function" ? open(menu) : open) ? path : null);
-  const lastY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      const ly = lastY.current;
-      lastY.current = y;
-      setScrolled(y > 30);
-      setHidden((h) => (y > 240 && y > ly + 4 ? true : y < ly - 4 ? false : h));
-    };
+    const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -48,11 +40,10 @@ export function Header() {
   const askCv = () => ask("Mình muốn gửi CV để nhận gợi ý", "cv");
   const lang = () => toast("Phiên bản English sắp ra mắt");
   const solid = path !== "/" || scrolled || menu;
-  const hide = hidden && !menu && !camie.open && !overlayOpen;
   if (path.endsWith("/ung-tuyen-thanh-cong")) return null;
 
   return (
-    <header className={`hdr header-bar ${solid ? "solid" : ""} ${hide ? "hide" : ""}`}>
+    <header className={`hdr header-bar ${solid ? "solid" : ""}`}>
       <div className="wrap flex h-20 items-center justify-between">
         <Link href="/" className="tap" aria-label="Trang chủ SHB">
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo, kích thước cố định */}
