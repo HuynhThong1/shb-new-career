@@ -1,4 +1,3 @@
-import { Footer } from "@/components/layout/footer";
 import { FeaturedJobs } from "@/components/home/featured-jobs";
 import { Hero } from "@/components/home/hero";
 import { Process } from "@/components/home/process";
@@ -14,7 +13,6 @@ export default function HomePage() {
       <Process />
       <NewsStories />
       <CtaBanner />
-      <Footer />
     </>
   );
 }

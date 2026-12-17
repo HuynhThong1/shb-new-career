@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { CamieWidget } from "@/components/camie/camie-widget";
+import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { AppProvider } from "@/components/providers/app-provider";
 import { InteractionEffects } from "@/components/providers/interaction-effects";
@@ -42,6 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AppProvider>
           <Header />
           {children}
+          {/* Footer dùng chung cho mọi route. */}
+          <Footer />
           <CamieWidget />
           <InteractionEffects />
         </AppProvider>

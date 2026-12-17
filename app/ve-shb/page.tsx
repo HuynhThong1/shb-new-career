@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import { AboutStats, ScrollToValuesButton, ServicesButton, ValuesGrid } from "@/components/about/about-client";
-import { Footer } from "@/components/layout/footer";
 import { NewsAllButton } from "@/components/news/news-all-button";
 import { Icon } from "@/components/ui/icons";
 import { ARTICLES, AWARD_LOGOS, IMG, VALUES, VISION_MISSION } from "@/lib/data";
@@ -272,7 +271,6 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
-      <Footer />
     </div>
   );
 }
