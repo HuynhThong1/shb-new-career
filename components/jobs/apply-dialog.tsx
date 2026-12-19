@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useVersionRouter } from "@/components/version/vlink";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useApp } from "@/components/providers/app-provider";
@@ -46,7 +46,7 @@ function CvFile({ action, onAction }: { action: string; onAction: () => void }) 
  * Centered dialog on desktop, bottom sheet on phones.
  */
 export function ApplyDialog({ job, cvPreloaded = false, onClose }: { job: Job; cvPreloaded?: boolean; onClose: () => void }) {
-  const router = useRouter();
+  const router = useVersionRouter();
   const { setOverlayOpen } = useApp();
   const [closing, setClosing] = useState(false);
   const [step, setStep] = useState<1 | 2>(1);

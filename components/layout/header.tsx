@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link, { usePagePath } from "@/components/version/vlink";
 import { useEffect, useState } from "react";
 import { useApp } from "@/components/providers/app-provider";
 import { IMG, NAV } from "@/lib/data";
@@ -15,7 +14,7 @@ import { IMG, NAV } from "@/lib/data";
  * Logo SVG có width/height cố định để không nhảy layout khi tải.
  */
 export function Header() {
-  const path = usePathname();
+  const path = usePagePath();
   const { ask, toast } = useApp();
   const [scrolled, setScrolled] = useState(false);
   // Menu nhớ đường dẫn lúc mở → tự đóng khi chuyển trang (kể cả nút Back).
@@ -56,10 +55,10 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="hdr-right flex items-center gap-6 text-ink">
-          <button type="button" className="tap hdr-lang flex items-center gap-1 text-[15px] font-semibold text-ink" onClick={lang}>
+        <div className="hdr-right flex items-center gap-6 text-title">
+          <button type="button" className="tap hdr-lang flex items-center gap-1 text-[15px] font-semibold text-title" onClick={lang}>
             VI
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D15800" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-navy" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M6 9l6 6 6-6" />
             </svg>
           </button>
@@ -70,7 +69,7 @@ export function Header() {
             <span className="cv-txt">Gửi CV nhanh</span>
           </button>
           <button type="button" className="tap hdr-burger" onClick={() => setMenu((m) => !m)} aria-label={menu ? "Đóng menu" : "Mở menu"} aria-expanded={menu} aria-controls="mnav">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D15800" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-navy" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path className="hb1" d="M4 7h16" />
               <path className="hb2" d="M4 12h16" />
               <path className="hb3" d="M4 17h16" />

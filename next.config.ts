@@ -12,6 +12,18 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/favicon.ico", destination: "/images/favicon.ico" }];
   },
+  // App có 2 version để so sánh (app/[v]: /v1, /v2). "/" và link cũ không có version → mở V1 (lib/version.ts DEFAULT_VERSION).
+  async redirects() {
+    const to = "/v1";
+    return [
+      { source: "/", destination: to, permanent: false },
+      ...["/viec-lam/:path*", "/ve-shb", "/tin-tuc/:path*", "/thong-tin-ung-vien"].map((source) => ({
+        source,
+        destination: `${to}${source}`,
+        permanent: false,
+      })),
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

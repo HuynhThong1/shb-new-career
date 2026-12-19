@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/version/vlink";
 import { useApp } from "@/components/providers/app-provider";
 import { Icon } from "@/components/ui/icons";
 import { STEPS } from "@/lib/data";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/version/vlink";
 import { useState } from "react";
 import { ConsentBox } from "@/components/ui/consent-box";
 import { Icon, SuccessMark, type IconName } from "@/components/ui/icons";

@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link, { usePagePath } from "@/components/version/vlink";
 import { useEffect, useRef, useState } from "react";
 import { replyKind, useApp, type AskKind, type ChatMessage } from "@/components/providers/app-provider";
 import { Icon, type IconName } from "@/components/ui/icons";
@@ -37,7 +36,7 @@ function Message({ m }: { m: ChatMessage }) {
                 <i />
               </div>
             ) : (
-              <div className="mt-0.5 text-xs text-peach">{m.size} · Đã gửi</div>
+              <div className="mt-0.5 text-xs text-sub-dark">{m.size} · Đã gửi</div>
             )}
           </div>
         </div>
@@ -99,7 +98,7 @@ function Message({ m }: { m: ChatMessage }) {
               <button
                 key={r}
                 type="button"
-                className="chip tap msg !h-auto !px-3 !py-[7px] !text-[13px] text-ink"
+                className="chip tap msg !h-auto !px-3 !py-[7px] !text-[13px] text-title"
                 style={{ animationDelay: `${0.4 + i * 0.08}s` }}
                 onClick={() => ask(r, replyKind(r))}
               >
@@ -114,7 +113,7 @@ function Message({ m }: { m: ChatMessage }) {
 }
 
 export function CamieWidget() {
-  const path = usePathname();
+  const path = usePagePath();
   const { camie, openCamie, closeCamie, setCamieView, newCamieChat, ask, uploadCvChat, toast, teaserGone, dismissTeaser, overlayOpen } = useApp();
   const [input, setInput] = useState("");
   const [full, setFull] = useState(false);
@@ -239,7 +238,7 @@ export function CamieWidget() {
                 </div>
               </aside>
             )}
-            <div className="flex items-center gap-2.5 bg-[linear-gradient(135deg,#D15800,#F37021)] px-3.5 py-4 text-white">
+            <div className="flex items-center gap-2.5 bg-[linear-gradient(135deg,var(--camie-a),var(--camie-b))] px-3.5 py-4 text-white">
               {camie.view === "chat" && (
                 <button type="button" className="tap flex size-9 items-center justify-center" aria-label="Quay lại" onClick={() => setCamieView("home")}>
                   <Icon name="chevronLeft" size={20} />
@@ -251,7 +250,7 @@ export function CamieWidget() {
               </span>
               <div className="flex-1">
                 <div className="font-semibold">Camie</div>
-                <div className="text-xs text-peach">{camie.typing ? "Đang soạn tin…" : "Trợ lý tuyển dụng SHB · Trả lời ngay"}</div>
+                <div className="text-xs text-sub-dark">{camie.typing ? "Đang soạn tin…" : "Trợ lý tuyển dụng SHB · Trả lời ngay"}</div>
               </div>
               <button
                 type="button"
@@ -272,7 +271,7 @@ export function CamieWidget() {
                 <div className="rise flex items-end gap-3 rounded-[18px] bg-navy-soft p-[12px_16px_12px_12px]">
                   <Image className="mascot-float h-[102px] w-[78px] object-contain" src={IMG.mascot} alt="Camie" width={78} height={102} />
                   <div>
-                    <div className="text-lg font-bold text-ink">Xin chào! Mình là Camie</div>
+                    <div className="text-lg font-bold text-title">Xin chào! Mình là Camie</div>
                     <div className="mt-1 text-[13px] leading-normal text-muted">Mình giúp bạn tìm việc, giải đáp quy trình và đãi ngộ tại SHB.</div>
                   </div>
                 </div>

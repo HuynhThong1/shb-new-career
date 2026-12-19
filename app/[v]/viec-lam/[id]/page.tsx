@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/version/vlink";
 import { notFound } from "next/navigation";
 import { SimilarJobCard } from "@/components/jobs/job-card";
 import { ApplyButton, AskCamieCard, JobAccordion, JobApplyProvider, ShareButton } from "@/components/jobs/job-actions";
@@ -17,17 +17,17 @@ export function generateStaticParams() {
   return JOBS.map((j) => ({ id: j.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/viec-lam/[id]">): Promise<Metadata> {
-  const id = (await params).id;
+export async function generateMetadata({ params }: PageProps<"/[v]/viec-lam/[id]">): Promise<Metadata> {
+  const { v, id } = await params;
   const job = getJob(id);
   if (!job) return { title: "Việc làm" };
   const description = `Ứng tuyển ${job.title} tại SHB – ${job.loc} · ${job.level} · ${job.type}. Hạn nộp hồ sơ: ${job.deadline}.`;
-  return { title: job.title, description, ...socialMeta({ title: `${job.title} – ${SITE_NAME}`, description, path: `/viec-lam/${id}` }) };
+  return { title: job.title, description, ...socialMeta({ title: `${job.title} – ${SITE_NAME}`, description, path: `/${v}/viec-lam/${id}` }) };
 }
 
 const GALLERY = [IMG.rm, IMG.culture, IMG.training];
 
-export default async function JobPage({ params }: PageProps<"/viec-lam/[id]">) {
+export default async function JobPage({ params }: PageProps<"/[v]/viec-lam/[id]">) {
   const job = getJob((await params).id);
   if (!job) notFound();
 
@@ -51,7 +51,7 @@ export default async function JobPage({ params }: PageProps<"/viec-lam/[id]">) {
             <div className="mt-5 max-md:mt-0">
               <JobTags job={job} unitClassName="!bg-white" />
             </div>
-            <h1 className="rise mt-3 max-w-[820px] text-[40px] leading-[52px] font-bold text-ink max-md:mt-2.5 max-md:text-[22px] max-md:leading-[1.3]">{job.title}</h1>
+            <h1 className="rise mt-3 max-w-[820px] text-[40px] leading-[52px] font-bold text-title max-md:mt-2.5 max-md:text-[22px] max-md:leading-[1.3]">{job.title}</h1>
             <div className="mt-2 text-[15px] text-muted max-md:mt-1.5 max-md:text-xs">Đăng 2 ngày trước · Hạn nộp {job.deadline}</div>
           </div>
           <div className="mt-6 flex gap-3 max-md:mt-3 max-md:gap-2 max-md:overflow-x-auto max-md:px-4 max-md:pb-1 max-md:no-scrollbar [&>*]:shrink-0">
@@ -73,11 +73,11 @@ export default async function JobPage({ params }: PageProps<"/viec-lam/[id]">) {
         <div>
           {JOB_SECTIONS.map((a, i) => (
             <div key={a.t} className="rise mb-7 border-b border-line pb-7" style={{ animationDelay: `${i * 0.08}s` }}>
-              <h2 className="text-[22px] font-bold text-ink">{a.t}</h2>
+              <h2 className="text-[22px] font-bold text-title">{a.t}</h2>
               <div className="mt-3 text-base leading-[1.9] whitespace-pre-line text-body">{a.body}</div>
             </div>
           ))}
-          <h2 className="text-[22px] font-bold text-ink">Môi trường làm việc</h2>
+          <h2 className="text-[22px] font-bold text-title">Môi trường làm việc</h2>
           <div className="mt-4 grid grid-cols-[2fr_1fr] grid-rows-[150px_150px] gap-3">
             <div className="zoom row-span-2 rounded-2xl">
               <Image src={IMG.rm} alt="" width={500} height={312} className="block size-full object-cover" />
@@ -109,7 +109,7 @@ export default async function JobPage({ params }: PageProps<"/viec-lam/[id]">) {
           <JobAccordion sections={JOB_SECTIONS} />
         </section>
         <section className="pt-5 pb-2">
-          <h2 className="mx-4 text-base font-bold text-ink">Môi trường làm việc</h2>
+          <h2 className="mx-4 text-base font-bold text-title">Môi trường làm việc</h2>
           <div className="track mt-3">
             {GALLERY.map((g) => (
               <Image key={g} src={g} alt="" width={280} height={170} className="block h-[170px] w-[280px] rounded-[14px] object-cover" />

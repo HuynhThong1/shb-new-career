@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/version/vlink";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -100,7 +100,7 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
   return (
     <>
       {/* ---------- desktop hero ---------- */}
-      <section className="hero-warm pg-hero relative pt-28 pb-10 text-ink max-md:hidden">
+      <section className="hero-warm pg-hero relative pt-28 pb-10 text-title max-md:hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <i className="vc vc2" />
           <i className="vc vc3" />
@@ -108,7 +108,7 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
         </div>
         <div className="wrap relative">
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
-            <Link href="/">Trang chủ</Link> / <span className="font-semibold text-ink">Việc làm</span>
+            <Link href="/">Trang chủ</Link> / <span className="font-semibold text-title">Việc làm</span>
           </nav>
           <h1 className="mt-3 text-[40px] leading-[52px] font-bold">Việc làm tại SHB</h1>
           <form
@@ -135,7 +135,7 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
         {/* header cố định cao 64px trên mobile → chừa khoảng trên */}
         <div className="hero-warm pt-[80px] pb-[18px]">
           <div className="px-4">
-            <h1 className="mb-3 text-[22px] leading-[30px] font-bold text-ink">Việc làm tại SHB</h1>
+            <h1 className="mb-3 text-[22px] leading-[30px] font-bold text-title">Việc làm tại SHB</h1>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -186,7 +186,7 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
         {/* ---------- desktop filters ---------- */}
         <aside className="card sticky top-[104px] self-start p-6 max-md:hidden" aria-label="Bộ lọc">
           <div className="flex items-center justify-between">
-            <div className="text-lg font-bold text-ink">Bộ lọc</div>
+            <div className="text-lg font-bold text-title">Bộ lọc</div>
             <button type="button" className="text-sm font-semibold text-orange-ink" onClick={clear}>
               Xoá tất cả
             </button>
@@ -298,7 +298,7 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
 
           {canMore && (
             <div className="pt-4 text-center md:hidden">
-              <button type="button" className="tap rounded-full border-[1.5px] border-navy px-[22px] py-[11px] text-sm font-semibold text-ink" onClick={() => reload(700, () => setMore(true))}>
+              <button type="button" className="tap rounded-full border-[1.5px] border-navy px-[22px] py-[11px] text-sm font-semibold text-title" onClick={() => reload(700, () => setMore(true))}>
                 Xem thêm việc làm
               </button>
             </div>
@@ -313,7 +313,7 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
             <button type="button" className="backdrop md:hidden" style={{ zIndex: 34 }} aria-label="Đóng bộ lọc" onClick={() => setSheet(false)} />
             <div className="sheet md:hidden" role="dialog" aria-modal="true" aria-label="Bộ lọc việc làm" style={{ zIndex: 35, maxHeight: "86%" }}>
               <div className="flex items-center justify-between px-4 pt-3.5 pb-2">
-                <div className="text-lg font-extrabold text-ink">Bộ lọc</div>
+                <div className="text-lg font-extrabold text-title">Bộ lọc</div>
                 <button type="button" className="tap flex size-9 items-center justify-center rounded-full bg-line-soft" aria-label="Đóng" onClick={() => setSheet(false)}>
                   <Icon name="close" size={16} stroke="#11131B" />
                 </button>
@@ -345,7 +345,7 @@ export function JobsBrowser({ initialQ = "", initialFilters = [] }: { initialQ?:
                 ))}
               </div>
               <div className="fs-foot">
-                <button type="button" className="tap h-12 flex-1 rounded-full border-[1.5px] border-navy font-bold text-ink" onClick={() => setDraft({})}>
+                <button type="button" className="tap h-12 flex-1 rounded-full border-[1.5px] border-navy font-bold text-title" onClick={() => setDraft({})}>
                   Xoá lọc
                 </button>
                 <button

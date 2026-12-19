@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/version/vlink";
 import { useState } from "react";
 import { JobCard } from "@/components/jobs/job-card";
 import { Icon } from "@/components/ui/icons";
