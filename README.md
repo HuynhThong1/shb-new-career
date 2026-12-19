@@ -2,6 +2,8 @@
 
 Next.js (App Router) + Tailwind CSS implementation of the **“SHB Careers Portal – Redesign directions”** design.
 
+**Version 2 (19/12/2026):** giống V1, đổi màu chủ đạo sang cam theo app SAHA (chàm → cam, tiêu đề chữ tối), footer cam đậm #AC4200 + logo trắng, nút bo 12px theo SAHA. Token `navy*` giữ tên cũ nhưng giá trị đã là cam.
+
 **Cập nhật 17/12/2026 – theo design mới nhất:** brand SHB 2026 (màu Cam/Chàm, font SHB Sans + Inter, logo SVG), phong cách "Ấm áp SHB" (header sáng, hero gradient cam với visual cue), trang **Về SHB** mới, 6 tin tức + banner carousel, card chồng cho quy trình, bỏ newsletter và menu Tin tức. Spec chi tiết: xem gói handoff (`HANDOFF.md`, `tokens.css`).
 
 ```bash

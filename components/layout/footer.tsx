@@ -43,7 +43,7 @@ export function Footer() {
       <div className="wrap foot-grid">
         <div className="foot-col">
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo nền tối, kích thước cố định */}
-          <img width={154} height={44} src={IMG.logoRev} alt="SHB" className="h-11 w-[154px] max-w-none flex-none self-start" />
+          <img width={154} height={44} src={IMG.logoWhite} alt="SHB" className="h-11 w-[154px] max-w-none flex-none self-start" />
           <div className="foot-addr">
             Ngân hàng TMCP Sài Gòn – Hà Nội (SHB)
             <br />
@@ -84,14 +84,14 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="wrap foot-bottom flex justify-between border-t border-white/15 pt-6 text-[13px] text-[#9A9BC4]">
+      <div className="wrap foot-bottom flex justify-between border-t border-white/15 pt-6 text-[13px] text-[#FFD3B8]">
         <span>© 2026 SHB. Bảo lưu mọi quyền.</span>
         <span>
-          <button type="button" className="fl !inline !text-[#9A9BC4]" onClick={() => toast("Điều khoản sử dụng – trang mẫu")}>
+          <button type="button" className="fl !inline !text-[#FFD3B8]" onClick={() => toast("Điều khoản sử dụng – trang mẫu")}>
             Điều khoản sử dụng
           </button>
           {" · "}
-          <button type="button" className="fl !inline !text-[#9A9BC4]" onClick={() => toast("Chính sách bảo mật – trang mẫu")}>
+          <button type="button" className="fl !inline !text-[#FFD3B8]" onClick={() => toast("Chính sách bảo mật – trang mẫu")}>
             Chính sách bảo mật
           </button>
         </span>

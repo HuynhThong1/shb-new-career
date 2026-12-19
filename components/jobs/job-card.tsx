@@ -52,7 +52,7 @@ export function JobCard({ job, delay = 0 }: { job: Job; delay?: number }) {
             {job.loc} · Hạn {job.deadline}
           </div>
         </Link>
-        <Link href={href} className="tap mt-3 flex justify-center rounded-full border-[1.5px] border-navy px-4 py-[7px] text-[13px] font-semibold text-navy">
+        <Link href={href} className="tap mt-3 flex justify-center rounded-full border-[1.5px] border-navy px-4 py-[7px] text-[13px] font-semibold text-ink">
           Ứng tuyển
         </Link>
       </div>
