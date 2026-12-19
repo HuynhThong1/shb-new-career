@@ -2,6 +2,8 @@
 
 Next.js (App Router) + Tailwind CSS implementation of the **“SHB Careers Portal – Redesign directions”** design.
 
+**Version 2 (19/12/2026):** giống V1, đổi màu chủ đạo sang cam theo app SAHA (chàm → cam, tiêu đề chữ tối), footer cam đậm #AC4200 + logo trắng, nút bo 12px theo SAHA. Token `navy*` giữ tên cũ nhưng giá trị đã là cam.
+
 **Cập nhật 17/12/2026 – theo design mới nhất:** brand SHB 2026 (màu Cam/Chàm, font SHB Sans + Inter, logo SVG), phong cách "Ấm áp SHB" (header sáng, hero gradient cam với visual cue), trang **Về SHB** mới, 6 tin tức + banner carousel, card chồng cho quy trình, bỏ newsletter và menu Tin tức. Spec chi tiết: xem gói handoff (`HANDOFF.md`, `tokens.css`).
 
 ```bash
@@ -15,7 +17,7 @@ npm run build && npm start
 | Route | Screen |
 | --- | --- |
 | `/` | Home: hero search (parallax theo chuột), featured jobs, regions, why SHB (sticky), 4 bước (card chồng), 6 tin tức, banner carousel, CV banner, footer |
-| `/ve-shb` | Về SHB: hero parallax + số liệu đếm, Tầm nhìn & Sứ mệnh (highlight animation), 6 giá trị cốt lõi, giải thưởng (marquee), cập nhật mới |
+| `/ve-shb` | Về SHB: hero parallax + số liệu đếm, Tầm nhìn & Sứ mệnh (highlight animation), 6 giá trị cốt lõi, giải thưởng (marquee) |
 | `/viec-lam` | Job list with filters (sidebar on desktop, bottom sheet + quick chips on phones). Accepts `?q=` and repeated `?f=` filters from the home search |
 | `/viec-lam/[id]` | Job detail + two-step apply dialog (bottom sheet on phones) |
 | `/viec-lam/[id]/ung-tuyen-thanh-cong` | Application success |

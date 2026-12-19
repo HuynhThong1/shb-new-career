@@ -7,7 +7,6 @@ import { NewsAllButton } from "@/components/news/news-all-button";
 import { ShareButtons } from "@/components/news/share-buttons";
 import { Icon } from "@/components/ui/icons";
 import { ARTICLES, articleExcerpt, articleParas, readTime } from "@/lib/data";
-import { SITE_NAME, socialMeta } from "@/lib/site";
 
 // The whole page is built from the URL param and every param is prerendered,
 // so let navigations wait for that page instead of a generic shared shell.
@@ -20,9 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/tin-tuc/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const a = ARTICLES.find((x) => x.slug === slug);
-  if (!a) return {};
-  const description = articleExcerpt(a);
-  return { title: a.t, description, ...socialMeta({ title: `${a.t} – ${SITE_NAME}`, description, path: `/tin-tuc/${slug}`, image: a.img, type: "article" }) };
+  return a ? { title: a.t, description: articleExcerpt(a) } : {};
 }
 
 export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]">) {

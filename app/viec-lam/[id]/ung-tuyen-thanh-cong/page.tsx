@@ -16,7 +16,7 @@ export function generateStaticParams() {
 
 const CONFETTI = Array.from({ length: 28 }, (_, i) => ({
   left: `${2 + i * 3.5}%`,
-  color: ["#F37021", "#32327F", "#1FA45B", "#FFBFA0"][i % 4],
+  color: ["#F37021", "#D15800", "#1FA45B", "#FFBFA0"][i % 4],
   delay: `${0.3 + (i % 6) * 0.12}s`,
 }));
 
@@ -31,7 +31,7 @@ export default async function ApplySuccessPage({ params }: PageProps<"/viec-lam/
       ))}
       <div className="card relative w-[560px] max-w-full p-12 text-center max-md:border-0 max-md:p-0">
         <SuccessMark size={112} animated />
-        <h1 className="rise mt-6 text-[32px] font-bold text-navy max-md:mt-5 max-md:text-[22px]" style={{ animationDelay: ".5s" }}>
+        <h1 className="rise mt-6 text-[32px] font-bold text-ink max-md:mt-5 max-md:text-[22px]" style={{ animationDelay: ".5s" }}>
           Ứng tuyển thành công!
         </h1>
         <p className="rise mt-2.5 text-base leading-[1.7] text-muted max-md:mt-2 max-md:text-[15px] max-md:leading-[1.6]" style={{ animationDelay: ".6s" }}>

@@ -7,7 +7,7 @@ export const IMG = {
   logoWhite: "/images/logo/shb-logo-white.svg",
   camie: "/images/camie-avatar.png",
   mascot: "/images/camie-mascot.png",
-  hero: "/images/hero-team.webp",
+  hero: "/images/hero-team.png",
   teller: "/images/job-teller.jpg",
   rm: "/images/job-relationship.jpg",
   it: "/images/job-it.jpg",

@@ -37,7 +37,7 @@ function Message({ m }: { m: ChatMessage }) {
                 <i />
               </div>
             ) : (
-              <div className="mt-0.5 text-xs text-lavender">{m.size} · Đã gửi</div>
+              <div className="mt-0.5 text-xs text-peach">{m.size} · Đã gửi</div>
             )}
           </div>
         </div>
@@ -99,7 +99,7 @@ function Message({ m }: { m: ChatMessage }) {
               <button
                 key={r}
                 type="button"
-                className="chip tap msg !h-auto !px-3 !py-[7px] !text-[13px] text-navy"
+                className="chip tap msg !h-auto !px-3 !py-[7px] !text-[13px] text-ink"
                 style={{ animationDelay: `${0.4 + i * 0.08}s` }}
                 onClick={() => ask(r, replyKind(r))}
               >
@@ -115,11 +115,8 @@ function Message({ m }: { m: ChatMessage }) {
 
 export function CamieWidget() {
   const path = usePathname();
-  const { camie, openCamie, closeCamie, setCamieView, newCamieChat, ask, uploadCvChat, toast, teaserGone, dismissTeaser, overlayOpen } = useApp();
+  const { camie, openCamie, closeCamie, setCamieView, ask, uploadCvChat, toast, teaserGone, dismissTeaser, overlayOpen } = useApp();
   const [input, setInput] = useState("");
-  const [full, setFull] = useState(false);
-  // Closing Camie always brings it back as the small panel next time.
-  if (full && !camie.open) setFull(false);
   const [teaserFor, setTeaserFor] = useState<string | null>(null);
   const chatRef = useRef<HTMLDivElement>(null);
   const isSuccess = path.endsWith("/ung-tuyen-thanh-cong");
@@ -136,25 +133,7 @@ export function CamieWidget() {
   useEffect(() => {
     const el = chatRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [camie.msgs, camie.typing, camie.view, full]);
-
-  // Full screen: Esc shrinks back to the panel, and the page behind stops scrolling.
-  useEffect(() => {
-    if (!full) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setFull(false);
-    };
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [full]);
-
-  const firstQuestion = camie.msgs.find((m) => m.role === "user" || m.role === "file");
-  const chatTitle = firstQuestion ? (firstQuestion.role === "file" ? `Gửi CV · ${firstQuestion.file}` : firstQuestion.text) : "";
+  }, [camie.msgs, camie.typing, camie.view]);
 
   const send = () => {
     const t = input.trim();
@@ -191,55 +170,8 @@ export function CamieWidget() {
 
       {camie.open && (
         <>
-          <div className={`wpanel ${full ? "full" : ""} ${camie.closing ? "out" : ""}`} role="dialog" aria-label="Trợ lý Camie" aria-modal={full || undefined}>
-            {full && (
-              <aside className="wf-side" aria-label="Cuộc trò chuyện với Camie">
-                <button type="button" className="tap wf-back" onClick={() => setFull(false)}>
-                  <Icon name="arrowLeft" size={16} strokeWidth={2} />
-                  Quay lại trang
-                </button>
-                <div className="wf-brand">
-                  <Image src={IMG.camie} alt="" width={40} height={40} />
-                  <span>
-                    <b>Camie</b>
-                    <small>Trợ lý tuyển dụng SHB</small>
-                  </span>
-                </div>
-                <button type="button" className="tap wf-new" onClick={newCamieChat}>
-                  <Icon name="plus" size={16} stroke="#fff" strokeWidth={2.4} />
-                  Cuộc trò chuyện mới
-                </button>
-                {chatTitle && (
-                  <>
-                    <div className="wf-h">Gần đây</div>
-                    <div className="wf-list">
-                      <button type="button" className={`wf-item ${camie.view === "chat" ? "on" : ""}`} onClick={() => setCamieView("chat")}>
-                        <Icon name="chat" size={16} stroke="currentColor" strokeWidth={1.9} />
-                        <span className="min-w-0">
-                          <b>{chatTitle}</b>
-                          <small>Hôm nay · {camie.msgs.length} tin nhắn</small>
-                        </span>
-                      </button>
-                    </div>
-                  </>
-                )}
-                <div className="wf-h">Câu hỏi gợi ý</div>
-                <div className="wf-list">
-                  {TOPICS.map((t) => (
-                    <button key={t.label} type="button" className="wf-q" onClick={() => ask(t.label, t.kind)}>
-                      {t.label}
-                    </button>
-                  ))}
-                </div>
-                <div className="wf-foot">
-                  Cần hỗ trợ trực tiếp?{" "}
-                  <button type="button" onClick={() => toast("Hotline *6688 · tuyendung@shb.com.vn")}>
-                    Liên hệ tuyển dụng
-                  </button>
-                </div>
-              </aside>
-            )}
-            <div className="flex items-center gap-2.5 bg-[linear-gradient(135deg,#32327F,#3F3A97)] px-3.5 py-4 text-white">
+          <div className={`wpanel ${camie.closing ? "out" : ""}`} role="dialog" aria-label="Trợ lý Camie">
+            <div className="flex items-center gap-2.5 bg-[linear-gradient(135deg,#D15800,#3F3A97)] px-3.5 py-4 text-white">
               {camie.view === "chat" && (
                 <button type="button" className="tap flex size-9 items-center justify-center" aria-label="Quay lại" onClick={() => setCamieView("home")}>
                   <Icon name="chevronLeft" size={20} />
@@ -251,28 +183,19 @@ export function CamieWidget() {
               </span>
               <div className="flex-1">
                 <div className="font-semibold">Camie</div>
-                <div className="text-xs text-lavender">{camie.typing ? "Đang soạn tin…" : "Trợ lý tuyển dụng SHB · Trả lời ngay"}</div>
+                <div className="text-xs text-peach">{camie.typing ? "Đang soạn tin…" : "Trợ lý tuyển dụng SHB · Trả lời ngay"}</div>
               </div>
-              <button
-                type="button"
-                className="tap wp-hbtn max-md:!hidden"
-                aria-label={full ? "Thu nhỏ cửa sổ Camie" : "Mở rộng Camie toàn màn hình"}
-                title={full ? "Thu nhỏ (Esc)" : "Mở rộng"}
-                onClick={() => setFull((f) => !f)}
-              >
-                <Icon name={full ? "collapse" : "expand"} size={18} strokeWidth={2} />
-              </button>
-              <button type="button" className="tap wp-hbtn" aria-label="Đóng Camie" title="Đóng" onClick={closeCamie}>
-                <Icon name={full ? "close" : "chevronDown"} size={20} />
+              <button type="button" className="tap flex size-9 items-center justify-center rounded-full" aria-label="Thu nhỏ Camie" onClick={closeCamie}>
+                <Icon name="chevronDown" size={20} />
               </button>
             </div>
 
             {camie.view === "home" ? (
-              <div className="wp-body flex flex-1 flex-col gap-3 overflow-y-auto p-4">
+              <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
                 <div className="rise flex items-end gap-3 rounded-[18px] bg-navy-soft p-[12px_16px_12px_12px]">
                   <Image className="mascot-float h-[102px] w-[78px] object-contain" src={IMG.mascot} alt="Camie" width={78} height={102} />
                   <div>
-                    <div className="text-lg font-bold text-navy">Xin chào! Mình là Camie</div>
+                    <div className="text-lg font-bold text-ink">Xin chào! Mình là Camie</div>
                     <div className="mt-1 text-[13px] leading-normal text-muted">Mình giúp bạn tìm việc, giải đáp quy trình và đãi ngộ tại SHB.</div>
                   </div>
                 </div>
@@ -294,7 +217,7 @@ export function CamieWidget() {
                 ))}
               </div>
             ) : (
-              <div ref={chatRef} className="wp-body flex flex-1 flex-col overflow-y-auto p-4" aria-live="polite">
+              <div ref={chatRef} className="flex flex-1 flex-col overflow-y-auto p-4" aria-live="polite">
                 <div className="mt-auto flex flex-col gap-3">
                   {camie.msgs.map((m) => (
                     <Message key={m.id} m={m} />
@@ -314,7 +237,7 @@ export function CamieWidget() {
             )}
 
             <form
-              className="wp-form border-t border-line-soft p-[10px_12px_14px]"
+              className="border-t border-line-soft p-[10px_12px_14px]"
               onSubmit={(e) => {
                 e.preventDefault();
                 send();
@@ -347,7 +270,7 @@ export function CamieWidget() {
               </div>
             </form>
           </div>
-          <button type="button" className="launcher close wp-launch-x max-md:!hidden md:!right-6 md:!bottom-6 md:!size-[60px]" aria-label="Đóng Camie" onClick={closeCamie}>
+          <button type="button" className="launcher close max-md:!hidden md:!right-6 md:!bottom-6 md:!size-[60px]" aria-label="Đóng Camie" onClick={closeCamie}>
             <Icon name="close" size={24} stroke="#fff" strokeWidth={2.2} />
           </button>
         </>

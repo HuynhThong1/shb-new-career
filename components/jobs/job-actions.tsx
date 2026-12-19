@@ -58,7 +58,7 @@ export function ShareButton() {
   const { toast } = useApp();
   return (
     <button type="button" className="tap btn-outline flex-1 justify-center" onClick={() => toast("Đã sao chép liên kết")}>
-      <Icon name="share" size={18} stroke="#32327F" strokeWidth={1.8} />
+      <Icon name="share" size={18} stroke="#D15800" strokeWidth={1.8} />
       Chia sẻ
     </button>
   );
@@ -76,7 +76,7 @@ export function AskCamieCard({ title, compact = false }: { title: string; compac
       <Image src={IMG.camie} alt="" width={48} height={48} className={`rounded-full bg-white ${compact ? "size-10" : "size-12"}`} />
       <div className="flex-1">
         <div className={`font-semibold ${compact ? "text-sm" : "text-base"}`}>Có câu hỏi về vị trí này?</div>
-        <div className={`text-lavender ${compact ? "text-xs" : "text-[13px]"}`}>Hỏi Camie – trả lời ngay</div>
+        <div className={`text-peach ${compact ? "text-xs" : "text-[13px]"}`}>Hỏi Camie – trả lời ngay</div>
       </div>
       <Icon name="arrowRight" size={18} stroke="#fff" className="nudge" />
     </button>
@@ -92,12 +92,12 @@ export function JobAccordion({ sections }: { sections: { t: string; body: string
         <div key={a.t} className="border-b border-line">
           <button
             type="button"
-            className="flex w-full items-center justify-between py-4 text-[15px] font-bold text-navy"
+            className="flex w-full items-center justify-between py-4 text-[15px] font-bold text-ink"
             aria-expanded={!!open[i]}
             onClick={() => setOpen((o) => ({ ...o, [i]: !o[i] }))}
           >
             {a.t}
-            <Icon name="chevronDown" size={18} stroke="#32327F" className={`chev ${open[i] ? "open" : ""}`} />
+            <Icon name="chevronDown" size={18} stroke="#D15800" className={`chev ${open[i] ? "open" : ""}`} />
           </button>
           <div className={`acc-body ${open[i] ? "open" : ""}`}>
             <div>

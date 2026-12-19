@@ -55,7 +55,7 @@ export function AwardBadge() {
       <div>
         <div className="text-[11px] font-bold tracking-[1.2px] text-[#FFC163]">FORTUNE · ĐÔNG NAM Á 2025</div>
         <div className="mt-0.5 text-base font-semibold whitespace-nowrap text-white">Best Companies to Work For™</div>
-        <div className="mt-0.5 text-xs text-lavender">Ngân hàng Việt Nam xếp hạng cao nhất</div>
+        <div className="mt-0.5 text-xs text-peach">Ngân hàng Việt Nam xếp hạng cao nhất</div>
       </div>
     </div>
   );

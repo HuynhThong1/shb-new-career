@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/providers/app-provider";
 import { IMG, NAV } from "@/lib/data";
 
@@ -10,21 +10,29 @@ import { IMG, NAV } from "@/lib/data";
  * Global header (design: "Ấm áp SHB").
  * - Trang chủ: trong suốt ở đầu trang (hero nền sáng), chuyển nền trắng khi cuộn > 30px.
  * - Trang khác: luôn nền trắng.
- * - Luôn cố định ở đầu trang khi cuộn.
+ * - Ẩn khi cuộn xuống, hiện lại khi cuộn lên.
  * - ≤ 900px: nav ngang → nút hamburger + menu thả xuống (.mnav). Chọn mục thì menu đóng.
  * Logo SVG có width/height cố định để không nhảy layout khi tải.
  */
 export function Header() {
   const path = usePathname();
-  const { ask, toast } = useApp();
+  const { ask, toast, camie, overlayOpen } = useApp();
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   // Menu nhớ đường dẫn lúc mở → tự đóng khi chuyển trang (kể cả nút Back).
   const [menuAt, setMenuAt] = useState<string | null>(null);
   const menu = menuAt === path;
   const setMenu = (open: boolean | ((m: boolean) => boolean)) => setMenuAt((typeof open === "function" ? open(menu) : open) ? path : null);
+  const lastY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
+    const onScroll = () => {
+      const y = window.scrollY;
+      const ly = lastY.current;
+      lastY.current = y;
+      setScrolled(y > 30);
+      setHidden((h) => (y > 240 && y > ly + 4 ? true : y < ly - 4 ? false : h));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -40,10 +48,11 @@ export function Header() {
   const askCv = () => ask("Mình muốn gửi CV để nhận gợi ý", "cv");
   const lang = () => toast("Phiên bản English sắp ra mắt");
   const solid = path !== "/" || scrolled || menu;
+  const hide = hidden && !menu && !camie.open && !overlayOpen;
   if (path.endsWith("/ung-tuyen-thanh-cong")) return null;
 
   return (
-    <header className={`hdr header-bar ${solid ? "solid" : ""}`}>
+    <header className={`hdr header-bar ${solid ? "solid" : ""} ${hide ? "hide" : ""}`}>
       <div className="wrap flex h-20 items-center justify-between">
         <Link href="/" className="tap" aria-label="Trang chủ SHB">
           {/* eslint-disable-next-line @next/next/no-img-element -- SVG logo, kích thước cố định */}
@@ -56,10 +65,10 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="hdr-right flex items-center gap-6 text-navy">
-          <button type="button" className="tap hdr-lang flex items-center gap-1 text-[15px] font-semibold text-navy" onClick={lang}>
+        <div className="hdr-right flex items-center gap-6 text-ink">
+          <button type="button" className="tap hdr-lang flex items-center gap-1 text-[15px] font-semibold text-ink" onClick={lang}>
             VI
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#32327F" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D15800" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M6 9l6 6 6-6" />
             </svg>
           </button>
@@ -70,7 +79,7 @@ export function Header() {
             <span className="cv-txt">Gửi CV nhanh</span>
           </button>
           <button type="button" className="tap hdr-burger" onClick={() => setMenu((m) => !m)} aria-label={menu ? "Đóng menu" : "Mở menu"} aria-expanded={menu} aria-controls="mnav">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#32327F" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D15800" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path className="hb1" d="M4 7h16" />
               <path className="hb2" d="M4 12h16" />
               <path className="hb3" d="M4 17h16" />

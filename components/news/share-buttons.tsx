@@ -28,13 +28,13 @@ export function ShareButtons() {
         <span className="flex-1 text-xs font-bold text-subtle">CHIA SẺ BÀI VIẾT</span>
         <button
           type="button"
-          className="tap flex size-10 items-center justify-center rounded-full border border-line text-navy"
+          className="tap flex size-10 items-center justify-center rounded-full border border-line text-ink"
           aria-label="Chia sẻ lên Facebook"
           onClick={() => toast("Chia sẻ lên Facebook – bản mẫu")}
         >
           <FacebookIcon />
         </button>
-        <button type="button" className="tap flex size-10 items-center justify-center rounded-full border border-line text-navy" aria-label="Sao chép liên kết" onClick={copy}>
+        <button type="button" className="tap flex size-10 items-center justify-center rounded-full border border-line text-ink" aria-label="Sao chép liên kết" onClick={copy}>
           <Icon name="link" size={18} />
         </button>
       </div>

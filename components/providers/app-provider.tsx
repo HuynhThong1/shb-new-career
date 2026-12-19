@@ -34,8 +34,6 @@ type AppContextValue = {
   openCamie: (view?: "home" | "chat") => void;
   closeCamie: () => void;
   setCamieView: (view: "home" | "chat") => void;
-  /** Clears the conversation and goes back to Camie's home screen. */
-  newCamieChat: () => void;
   ask: (text: string, kind?: AskKind) => void;
   uploadCvChat: () => void;
   /** Job the visitor is looking at, so "ask about this job" has context. */
@@ -131,12 +129,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     (text: string) => {
       setToastState((t) => {
         const n = (t?.n ?? 0) + 1;
-        // Plain timeout: newCamieChat clears the chat timers, not this one.
-        setTimeout(() => setToastState((cur) => (cur?.n === n ? null : cur)), 2200);
+        later(() => setToastState((cur) => (cur?.n === n ? null : cur)), 2200);
         return { n, text };
       });
     },
-    [],
+    [later],
   );
 
   const openCamie = useCallback((view?: "home" | "chat") => {
@@ -213,12 +210,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       openCamie,
       closeCamie,
       setCamieView: (view) => setCamie((c) => ({ ...c, view })),
-      newCamieChat: () => {
-        timers.current.forEach(clearTimeout);
-        timers.current = [];
-        busyRef.current = false;
-        setCamie((c) => ({ ...c, view: "home", msgs: [], typing: false }));
-      },
       ask,
       uploadCvChat,
       setCurrentJob: (id) => {

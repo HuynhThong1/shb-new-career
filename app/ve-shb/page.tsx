@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import { AboutStats, ScrollToValuesButton, ServicesButton, ValuesGrid } from "@/components/about/about-client";
+import { Footer } from "@/components/layout/footer";
 import { Icon } from "@/components/ui/icons";
 import { AWARD_LOGOS, IMG, VALUES, VISION_MISSION } from "@/lib/data";
 
@@ -228,19 +229,21 @@ export default function AboutPage() {
             </div>
           </article>
         </div>
-        <div className="wrap">
-          <div className="av-cta-in rise mt-16 max-md:mt-10">
-            <div>
-              <h2>Viết tiếp hành trình cùng SHB</h2>
-              <p>Hàng trăm vị trí đang chờ bạn trên khắp cả nước.</p>
-            </div>
-            <Link href="/viec-lam" className="tap btn-primary magnet">
-              Gia nhập SHB ngay
-              <Icon name="arrowRight" size={18} stroke="currentColor" />
-            </Link>
+      </section>
+
+      <section className="av-cta">
+        <div className="wrap av-cta-in rise">
+          <div>
+            <h2>Viết tiếp hành trình cùng SHB</h2>
+            <p>Hàng trăm vị trí đang chờ bạn trên khắp cả nước.</p>
           </div>
+          <Link href="/viec-lam" className="tap btn-primary magnet">
+            Gia nhập SHB ngay
+            <Icon name="arrowRight" size={18} stroke="currentColor" />
+          </Link>
         </div>
       </section>
+      <Footer />
     </div>
   );
 }
