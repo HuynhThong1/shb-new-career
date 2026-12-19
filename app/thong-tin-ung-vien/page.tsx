@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Ứng tuyển tại SHB" };
 export default function TalentPoolPage() {
   return (
     <>
-      <section className="hero-warm pg-hero pg-pf relative pt-28 pb-[120px] text-navy">
+      <section className="hero-warm pg-hero pg-pf relative pt-28 pb-[120px] text-ink">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <i className="vc vc2" />
           <i className="vc vc3" />
@@ -16,7 +16,7 @@ export default function TalentPoolPage() {
         </div>
         <div className="wrap relative max-w-[860px]">
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
-            <Link href="/">Trang chủ</Link> / <span className="font-semibold text-navy">Ứng tuyển</span>
+            <Link href="/">Trang chủ</Link> / <span className="font-semibold text-ink">Ứng tuyển</span>
           </nav>
           <h1 className="rise mt-4 text-[40px] leading-[1.2] font-extrabold">Ứng tuyển tại SHB</h1>
           <p className="rise mt-2.5 text-base leading-[1.6] text-muted" style={{ animationDelay: ".06s" }}>
