@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/version/vlink";
 import { Fragment } from "react";
 import { AboutStats, ScrollToValuesButton, ServicesButton, ValuesGrid } from "@/components/about/about-client";
 import { Icon } from "@/components/ui/icons";

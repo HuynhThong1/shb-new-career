@@ -9,7 +9,7 @@ export function CvCta() {
   return (
     <button
       type="button"
-      className="tap btn-navy magnet relative flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-navy px-6 text-base font-semibold text-white shadow-[0_14px_28px_-14px_rgba(172,66,0,.8)] max-md:mt-5 max-md:w-full"
+      className="tap btn-navy magnet relative flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-navy px-6 text-base font-semibold text-white shadow-[0_14px_28px_-14px_var(--shadow-cv)] max-md:mt-5 max-md:w-full"
       onClick={() => ask("Mình muốn gửi CV để nhận gợi ý", "cv")}
     >
       <Icon name="upload" size={20} stroke="#F37021" strokeWidth={1.9} />

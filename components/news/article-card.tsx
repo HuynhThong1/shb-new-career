@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/version/vlink";
 import { Icon } from "@/components/ui/icons";
 import { articleExcerpt, readTime, type Article } from "@/lib/data";
 

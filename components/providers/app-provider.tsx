@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useVersionRouter } from "@/components/version/vlink";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { getJob, JOBS } from "@/lib/data";
 
@@ -105,7 +105,7 @@ function botReply(text: string, kind: AskKind | undefined, jobId: string | null)
 /* ---------------- Provider ---------------- */
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const router = useRouter();
+  const router = useVersionRouter();
   const [toastState, setToastState] = useState<{ n: number; text: string } | null>(null);
   const [camie, setCamie] = useState<CamieState>({ open: false, closing: false, view: "home", msgs: [], typing: false });
   const [pendingApply, setPendingApply] = useState(false);

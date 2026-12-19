@@ -8,7 +8,7 @@ export function SectionHeading({ title, sub, dark = false, center = false }: { t
         {title}
       </h2>
       {sub && (
-        <p className="sub rise" style={{ animationDelay: ".14s", color: dark ? "#FFD8C2" : undefined }}>
+        <p className="sub rise" style={{ animationDelay: ".14s", color: dark ? "var(--sub-dark-2)" : undefined }}>
           {sub}
         </p>
       )}
@@ -18,5 +18,5 @@ export function SectionHeading({ title, sub, dark = false, center = false }: { t
 
 /** Compact phone heading: 22px title. */
 export function MobileHeading({ title, dark = false }: { title: ReactNode; dark?: boolean }) {
-  return <h2 className={`text-[22px] font-bold leading-[1.3] ${dark ? "text-white" : "text-ink"}`}>{title}</h2>;
+  return <h2 className={`text-[22px] font-bold leading-[1.3] ${dark ? "text-white" : "text-title"}`}>{title}</h2>;
 }

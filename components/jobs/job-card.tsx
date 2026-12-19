@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/version/vlink";
 import { FlameIcon, Icon } from "@/components/ui/icons";
 import { JobTags } from "@/components/ui/job-tags";
 import type { Job } from "@/lib/data";
@@ -52,7 +52,7 @@ export function JobCard({ job, delay = 0 }: { job: Job; delay?: number }) {
             {job.loc} · Hạn {job.deadline}
           </div>
         </Link>
-        <Link href={href} className="tap mt-3 flex justify-center rounded-full border-[1.5px] border-navy px-4 py-[7px] text-[13px] font-semibold text-ink">
+        <Link href={href} className="tap mt-3 flex justify-center rounded-full border-[1.5px] border-navy px-4 py-[7px] text-[13px] font-semibold text-title">
           Ứng tuyển
         </Link>
       </div>

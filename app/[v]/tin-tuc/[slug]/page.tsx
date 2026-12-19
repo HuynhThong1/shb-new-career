@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/version/vlink";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/news/article-card";
 import { NewsAllButton } from "@/components/news/news-all-button";
@@ -17,15 +17,15 @@ export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/tin-tuc/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params }: PageProps<"/[v]/tin-tuc/[slug]">): Promise<Metadata> {
+  const { v, slug } = await params;
   const a = ARTICLES.find((x) => x.slug === slug);
   if (!a) return {};
   const description = articleExcerpt(a);
-  return { title: a.t, description, ...socialMeta({ title: `${a.t} – ${SITE_NAME}`, description, path: `/tin-tuc/${slug}`, image: a.img, type: "article" }) };
+  return { title: a.t, description, ...socialMeta({ title: `${a.t} – ${SITE_NAME}`, description, path: `/${v}/tin-tuc/${slug}`, image: a.img, type: "article" }) };
 }
 
-export default async function ArticlePage({ params }: PageProps<"/tin-tuc/[slug]">) {
+export default async function ArticlePage({ params }: PageProps<"/[v]/tin-tuc/[slug]">) {
   const { slug } = await params;
   const idx = ARTICLES.findIndex((a) => a.slug === slug);
   if (idx < 0) notFound();

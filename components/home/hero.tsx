@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import Link, { useVersionRouter } from "@/components/version/vlink";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icons";
 import { Odometer } from "@/components/ui/odometer";
@@ -140,7 +139,7 @@ function Dropdown({
 }
 
 export function Hero() {
-  const router = useRouter();
+  const router = useVersionRouter();
   const [q, setQ] = useState("");
   const [loc, setLoc] = useState("");
   const [unit, setUnit] = useState("");
@@ -156,7 +155,7 @@ export function Hero() {
   };
 
   return (
-    <section className="hero-warm mhero relative z-[3] pt-32 pb-[72px] text-ink" style={{ "--spot": "rgba(255,255,255,.55)" } as React.CSSProperties}>
+    <section className="hero-warm mhero relative z-[3] pt-32 pb-[72px] text-title-deep" style={{ "--spot": "rgba(255,255,255,.55)" } as React.CSSProperties}>
       {/* visual cue: vòng cung + ô vuông theo brand kit, di chuyển theo chuột (.mp, độ sâu --d) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <span className="mp-spot" />
@@ -188,7 +187,7 @@ export function Hero() {
           </p>
           <div className="rise hero-acts mt-6 flex gap-3" style={{ animationDelay: ".24s" }}>
             <Link href="/ve-shb" className="tap btn-ghost-light">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D15800" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-navy" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M10 8.5v7l5.5-3.5z" />
               </svg>

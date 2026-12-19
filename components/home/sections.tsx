@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/version/vlink";
 import { CvCta } from "@/components/home/cv-cta";
 import { NewsAllButton } from "@/components/news/news-all-button";
 import { GoArrows, Icon } from "@/components/ui/icons";
